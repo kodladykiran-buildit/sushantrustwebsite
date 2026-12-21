@@ -1,993 +1,447 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  SUSHAN TRUST — sushantrustkodlady.com
+  HOW TO EDIT (no tools needed, any text editor works)
+  ------------------------------------------------------------
+  1. Text in [SQUARE BRACKETS] is a placeholder: replace it.
+  2. Every piece of text comes as a pair:
+       <span class="en">English</span><span class="kn">ಕನ್ನಡ</span>
+     Edit both. The EN | ಕನ್ನಡ button switches between them.
+  3. Photos: the page shows the light copies in the web/ folder
+     (web/event1.jpg …). The big camera originals (event1.png …)
+     stay as they are. For a new photo, save it as a JPG about
+     1600px wide (under ~300 KB) in web/ and put its name in src="…".
+  4. NEW YEAR: copy one whole <article class="year"> … </article>
+     block in "OUR JOURNEY", paste it on top, change the year.
+  5. NEW REPORT: copy one <a class="report"> … </a> block.
+  6. Colours and fonts are in :root at the top of <style>.
+  Sections are marked with  ===== SECTION NAME =====
+  ============================================================
+-->
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sushan Trust, Kodlady – STEM & Environment</title>
-  <meta name="description" content="Sushan Trust, Kodlady – a family-driven philanthropic trust nurturing STEM education and environmental awareness in Udupi district, coastal Karnataka." />
-
-  <style>
-    :root{
-      --bg:#f5f5f7;
-      --card:#ffffff;
-      --primary:#065f46;
-      --primary-2:#0f766e;
-      --primary-soft:#ecfdf5;
-      --text-main:#0f172a;
-      --text-muted:#4b5563;
-      --border:#e5e7eb;
-      --radius-lg:18px;
-      --shadow-soft:0 14px 40px rgba(15,23,42,.06);
-      --shadow-mid:0 18px 50px rgba(15,23,42,.10);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      color:var(--text-main);
-      background:radial-gradient(circle at top, #e0f2fe 0, var(--bg) 40%, #f9fafb 100%);
-    }
-    a{color:inherit;text-decoration:none}
-    a:hover{text-decoration:underline}
-
-    .container{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-    section{padding:64px 0}
-
-    /* NAV */
-    .nav{
-      position:sticky;top:0;z-index:40;
-      backdrop-filter:blur(10px);
-      background:rgba(245,245,247,.9);
-      border-bottom:1px solid rgba(209,213,219,.7);
-    }
- .nav-inner{
-  height:92px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1rem;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushan Trust, Kodlady — STEM &amp; Environment, Udupi</title>
+<meta name="description" content="Sushan Trust is a family-driven trust in Kodlady, Udupi district, supporting STEM learning and environmental responsibility among students and institutions.">
+<!-- Link preview on WhatsApp / X / Facebook -->
+<meta property="og:title" content="Sushan Trust, Kodlady">
+<meta property="og:site_name" content="Sushan Trust">
+<meta property="og:description" content="Supporting STEM learning and environmental responsibility across Udupi district.">
+<meta property="og:image" content="https://sushantrustkodlady.com/web/event1.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0F3D2E;      /* main dark green */
+  --green-2:#24584A;
+  --mint:#E2EAE4;
+  --paper:#F6F4EE;      /* page background */
+  --line:#E2DED3;
+  --ink:#1C2421;        /* body text */
+  --muted:#3E4B45;
+  --accent:#B4472F;     /* small labels */
+  --orange:#E07A4E;     /* buttons */
+  --sand:#F2C9A0;
+  --radius:16px;
+  --head:'Space Grotesk','Noto Sans Kannada',sans-serif;
+  --body:'Inter','Noto Sans Kannada',sans-serif;
 }
-    .brand{display:flex;align-items:center;gap:.9rem;min-width:auto}
-    .brand-text{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+img{max-width:100%;display:block}
+a{color:var(--green)}a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--head);color:var(--green);margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.label{font-size:13px;letter-spacing:.14em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
+.muted{color:var(--muted)}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;min-height:44px}
+.btn-orange{background:var(--orange);color:#1C1410}.btn-orange:hover{color:#1C1410;filter:brightness(1.05)}
+.btn-line{border:1.5px solid #fff;color:#fff}.btn-line:hover{color:#fff;background:rgba(255,255,255,.1)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+section{scroll-margin-top:80px}
 
-/* Instagram announcement bar */
-.insta-bar{
-  background: rgba(16,185,129,.10);
-  border-bottom: 1px solid rgba(16,185,129,.25);
-}
-.insta-bar-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:10px 0;
-  font-size:13px;
-  color: var(--text-main);
-}
-.lang-en a {
-  display: inline-block;
-  background: #065f46;
-  color: white;
-  padding: 8px 14px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
-}
+/* Language switch: html.kn shows Kannada */
+html:not(.kn) .kn{display:none!important}
+html.kn .en{display:none!important}
+html.kn body{font-family:'Noto Sans Kannada',var(--body)}
 
-.lang-en a:hover {
-  background: #047857;
-}
-.insta-link{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 10px;
-  border-radius:999px;
-  background:#fff;
-  border:1px solid var(--border);
-  box-shadow:0 8px 18px rgba(15,23,42,.06);
-  white-space:nowrap;
-}
-.insta-link:hover{ text-decoration:none; filter:brightness(.99); }
-.insta-handle{ color: var(--primary-2); font-weight:800; }
-/* Instagram-style poster carousel */
-/* Poster carousel (works on all viewports) */
-.poster-carousel{
-  display:flex;
-  gap:14px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:8px 4px 12px;
-  scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;
-  max-width:100%;
-}
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:10;background:rgba(246,244,238,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green)}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand b{font-family:var(--head);font-size:20px;display:block;line-height:1.1}
+.brand small{font-size:11px;letter-spacing:.12em;color:#4A5A53}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
+.lang{margin-left:6px;min-height:44px;padding:8px 16px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;font:500 14px var(--body);cursor:pointer}
 
-.poster-carousel::-webkit-scrollbar{
-  height:10px;
-}
-.poster-carousel::-webkit-scrollbar-thumb{
-  background: rgba(15,23,42,.18);
-  border-radius:999px;
-}
-.poster-carousel::-webkit-scrollbar-track{
-  background: transparent;
-}
+/* ===== HERO ===== */
+.hero{position:relative;min-height:620px;display:flex;align-items:flex-end;background:var(--green);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(9,34,26,.58)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:72px;color:#fff}
+.hero .tag{font-size:14px;letter-spacing:.14em;font-weight:600;color:var(--sand);margin-bottom:16px}
+.hero h1{color:#fff;font-size:clamp(38px,6vw,64px);max-width:820px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:640px;margin:20px 0 32px;color:#E8EFEA}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 
-.poster-carousel img{
-  flex:0 0 auto;
-  width:340px;
-  max-width:90vw;
-  border-radius:14px;
-  border:1px solid var(--border);
-  box-shadow:0 12px 28px rgba(15,23,42,.14);
-  scroll-snap-align:start;
-  cursor:pointer;
-}
+/* ===== NUMBERS ===== */
+.stats{background:var(--green);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
+.stats b{font-family:var(--head);font-size:44px;color:var(--sand);display:block;line-height:1.1}
+.stats span{font-size:15px;color:#CFE0D6}
 
-.card{ overflow:hidden; }              /* prevents weird spill */
-.poster-carousel{ width:100%; }
+/* ===== ABOUT ===== */
+.about{padding:96px 0 72px}
+.split{display:flex;flex-wrap:wrap;gap:48px}
+.split>.side{flex:1 1 340px}
+.split>.main{flex:2 1 540px;min-width:0}
+.card svg{width:28px;height:28px;stroke:var(--green)}
+.card h3{font-size:19px;margin:14px 0 8px}
+.card p{font-size:15px;color:var(--muted)}
 
-/* Mobile */
-@media (max-width: 640px){
-  .poster-grid{
-    grid-template-columns:1fr;
-  }
-}
+/* ===== JOURNEY ===== */
+.journey{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:96px 0}
+.year{display:flex;flex-wrap:wrap;gap:24px 40px;padding:56px 0;border-top:1px solid var(--line)}
+.year:first-of-type{border-top:0;padding-top:24px}
+.year .when{flex:0 0 150px}
+.year .when b{font-family:var(--head);font-size:56px;line-height:1;color:var(--green);display:block}
+.year.now .when b{color:var(--accent)}
+.year .when span{font-size:14px;color:#4A5A53}
+.year .body{flex:1 1 520px;min-width:0}
+.year h3{font-size:26px;margin-bottom:12px}
+.year .intro{color:var(--muted);margin-bottom:24px}
+.award{display:flex;gap:16px;background:var(--paper);border-radius:var(--radius);padding:16px}
+.award img{flex:0 0 100px;width:100px;height:124px;object-fit:cover;border-radius:12px}
+.award .name{font-family:var(--head);font-size:19px;font-weight:600;color:var(--green);margin:4px 0 6px}
+.award .what{font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--accent);text-transform:uppercase}
+.award p{font-size:14px;color:var(--muted);line-height:1.5}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.gallery a{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--mint)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery a:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.gallery img{transition:none}}
+.posters{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.posters img{height:220px;width:auto;border-radius:10px;border:1px solid var(--line)}
+.media{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--mint);margin-bottom:16px}
+.item h4{font-family:var(--head);font-size:22px;color:var(--green);margin:0 0 8px}
+.item p{font-size:15px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--green);font-size:12px;font-weight:600}
+.ongoing{border:1.5px solid var(--green)}
+.more{display:inline-block;padding:10px 0;font-weight:600;font-size:15px}
+@media (max-width:640px){header{position:static}.gallery{grid-template-columns:repeat(2,1fr)}.year .when{flex-basis:100%}}
 
-.brand-mission{
-  font-size:12px;
-  line-height:1.45;
-  color:#065f46;
-  max-width:520px;
-  padding:6px 10px;
- border-left:3px solid #10b981;
-border-right:3px solid #10b981;
-  background:rgba(16,185,129,.08);
-  border-radius:6px;
-}
+/* ===== REPORTS & UPCOMING ===== */
+.reports{padding:96px 0 48px}
+.report{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);margin-bottom:12px}
+.report b{font-family:var(--head);font-size:20px;color:var(--green);display:block}
+.report small{color:#4A5A53}
+.report .dl{font-weight:600;color:var(--accent);white-space:nowrap}
+.report.soon{background:transparent;border-style:dashed;border-color:#C9C3B4}
+.upcoming{padding:48px 0 96px}
+.upcoming .card h3{font-size:21px;margin:0 0 8px}
 
-@media (max-width: 720px){
-  .brand-mission{
-    display:none;
-  }
-}
+/* ===== COLLABORATE ===== */
+.collab{background:var(--green);color:#fff;padding:88px 0}
+.collab h2{color:#fff}
+.collab p{color:#CFE0D6}
+.way{padding:18px 20px;border:1px solid #3D6A5B;border-radius:12px;margin-bottom:12px}
+.way b{font-family:var(--head);font-size:17px;display:block}
+.way span{font-size:15px;color:#CFE0D6}
+.form{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.06);border:1px solid #3D6A5B;border-radius:var(--radius);padding:24px}
+.form label{font-size:14px;color:#E8EFEA;margin-top:6px}
+.form input,.form textarea{font:16px var(--body);padding:12px 14px;border-radius:10px;border:1px solid #5B8475;background:#fff;color:var(--ink);min-height:44px}
+.form button{margin-top:12px;border:0;cursor:pointer;font:600 16px var(--body)}
+.form small{color:#CFE0D6;font-size:12px;margin-top:6px}
 
-
-
-/* LOGO (header) */
-/* LOGO (header) — clean & consistent */
-.logo{
-  height:74px;                 /* container height */
-  padding:10px 14px;           /* breathing room */
-  border-radius:16px;
-  background:#ffffff;
-  border:1px solid rgba(229,231,235,.9);
-  box-shadow:0 10px 24px rgba(15,23,42,.06);
-  display:flex;
-  align-items:center;
-}
-
-.logo img{
-  height:60px;                 /* logo height inside container */
-  width:auto;                  /* preserve aspect ratio */
-  display:block;
-}
-
-/* Mobile */
-@media (max-width: 520px){
-  .nav-inner{ height:84px; }
-  .logo{ height:64px; padding:8px 12px; border-radius:14px; }
-  .logo img{ height:52px; }
-}
-    .brand-text-main{font-size:14px;font-weight:800;letter-spacing:.2px}
-    .brand-text-sub{font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--primary)}
-    .nav-links{
-      display:none;gap:1.4rem;font-size:14px;color:var(--text-muted);
-      align-items:center;
-    }
-    .nav-links a:hover{color:var(--primary);text-decoration:none}
-    @media (min-width: 820px){.nav-links{display:flex}}
-
-    .lang-toggle{
-      display:flex;align-items:center;gap:.25rem;
-      background:#e5e7eb;border-radius:999px;padding:2px;
-    }
-    .lang-btn{
-      border:none;background:transparent;
-      padding:5px 10px;border-radius:999px;
-      cursor:pointer;font-size:12px;color:#4b5563;
-    }
-    .lang-btn.active{
-      background:#fff;color:var(--primary);
-      font-weight:700;box-shadow:0 0 0 1px rgba(16,185,129,.12);
-    }
-
-    /* HERO */
-    .hero{padding-top:74px;padding-bottom:56px}
-    .hero-grid{display:grid;gap:2rem}
-    @media (min-width: 980px){
-      .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:2.4rem}
-    }
-    .pill{
-      display:inline-flex;align-items:center;gap:.45rem;
-      padding:5px 10px;border-radius:999px;
-      font-size:11px;text-transform:uppercase;letter-spacing:.10em;
-      background:rgba(255,255,255,.9);
-      border:1px solid rgba(16,185,129,.18);
-      color:var(--primary);
-    }
-    .pill-dot{width:6px;height:6px;border-radius:999px;background:#22c55e}
-    h1{margin:14px 0 10px;font-size:34px;line-height:1.12}
-    @media (min-width: 980px){h1{font-size:42px}}
-    .hero-sub{font-size:15px;color:var(--text-muted);max-width:640px}
-    .hero-actions{margin-top:18px;display:flex;gap:.75rem;flex-wrap:wrap}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
-      padding:.72rem 1.15rem;border-radius:999px;
-      font-size:13px;font-weight:700;border:1px solid transparent;
-      cursor:pointer;white-space:nowrap;
-    }
-    .btn-primary{
-      background:var(--primary);color:#fff;border-color:var(--primary);
-      box-shadow:0 10px 24px rgba(5,150,105,.24);
-    }
-    .btn-primary:hover{filter:brightness(.98);text-decoration:none}
-    .btn-ghost{
-      background:rgba(255,255,255,.85);
-      color:var(--text-main);border-color:var(--border);
-    }
-    .btn-ghost:hover{background:#fff;text-decoration:none}
-
-    .hero-card{
-      background:linear-gradient(145deg,#fff,#ecfdf5);
-      border-radius:24px;padding:22px;
-      box-shadow:var(--shadow-mid);
-      border:1px solid rgba(209,250,229,.9);
-    }
-.mini-grid{
-  display:grid;
-  grid-template-columns:repeat(2, minmax(0,1fr));
-  gap:1rem;
-}
-
-/* On small screens, stack to 1 column */
-@media (max-width: 720px){
-  .mini-grid{ grid-template-columns:1fr; }
-}
-  .mini{
-  min-height:120px;
-  background:rgba(255,255,255,.92);
-  border-radius:16px;
-  padding:14px 14px;
-  border:1px solid rgba(229,231,235,.85);
-  color:var(--text-muted);
-  font-size:13px;
-  line-height:1.45;
-}
-    .mini-title{
-  font-size:14px;
-  font-weight:900;
-  color:var(--text-main);
-  margin-bottom:6px;
-}
-.poster-carousel img{
-  -webkit-user-drag: none;
-  user-select: none;
-}
-    /* SECTION headings */
-    .section-eyebrow{
-      text-transform:uppercase;letter-spacing:.12em;
-      font-size:11px;font-weight:900;color:var(--primary);
-      text-align:center;margin-bottom:4px;
-    }
-    .section-title{font-size:26px;text-align:center;margin:0}
-    .section-sub{
-      font-size:14px;color:var(--text-muted);
-      text-align:center;max-width:680px;margin:10px auto 30px;
-    }
-
-    /* Cards / grids */
-    .grid-2{display:grid;gap:1rem}
-    @media (min-width: 900px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .grid-3{display:grid;gap:1rem}
-    @media (min-width: 900px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
-    .grid-4{display:grid;gap:1rem}
-    @media (min-width: 980px){.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:var(--radius-lg);
-      box-shadow:var(--shadow-soft);
-      padding:18px;
-    }
-    .card-title{font-size:15px;font-weight:900;margin:4px 0}
-    .card-text{font-size:13px;color:var(--text-muted);margin:0;line-height:1.5}
-
-    .badge{
-      display:inline-flex;align-items:center;gap:.35rem;
-      font-size:11px;font-weight:800;
-      padding:4px 10px;border-radius:999px;
-      border:1px solid rgba(16,185,129,.18);
-      background:rgba(255,255,255,.8);
-      color:var(--primary);
-      margin-bottom:10px;
-    }
-    .badge.gray{
-      border-color:rgba(148,163,184,.35);
-      color:#334155;background:rgba(255,255,255,.85);
-    }
-    .icon{
-      width:28px;height:28px;border-radius:999px;
-      display:grid;place-items:center;
-      background:var(--primary-soft);
-      font-size:16px;margin-bottom:6px;
-    }
-
-    /* Program blocks */
-    .program-block{padding:20px}
-    .program-top{
-      display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-      margin-bottom:10px;
-    }
-    .program-title{
-      font-size:16px;font-weight:900;margin:0;
-    }
-    .program-meta{font-size:12px;color:var(--text-muted);margin-top:4px}
-    .cta-row{margin-top:14px;display:flex;gap:.65rem;flex-wrap:wrap}
-
-    /* Honoree cards */
-    .honoree{display:flex;gap:12px}
-    .honoree-photo{
-      width:64px;height:64px;border-radius:14px;flex:0 0 auto;
-      border:1px solid var(--border);background:#f3f4f6;
-      overflow:hidden;
-      display:grid;place-items:center;
-      color:#94a3b8;font-weight:800;font-size:12px;
-    }
-    .honoree-photo img{width:100%;height:100%;object-fit:cover}
-    .honoree-name{font-size:14px;font-weight:900;margin:0}
-    .honoree-role{font-size:12px;color:var(--primary-2);font-weight:800;margin:2px 0 6px}
-    .honoree-desc{font-size:13px;color:var(--text-muted);margin:0;line-height:1.5}
-
-    /* Gallery */
-    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-    @media (min-width: 980px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .shot{
-      aspect-ratio: 4 / 3;
-      border-radius:14px;
-      border:1px solid var(--border);
-      background:linear-gradient(180deg,#f3f4f6,#e5e7eb);
-      overflow:hidden;
-    }
-    .shot img{width:100%;height:100%;object-fit:cover;display:block}
-
-    /* CONTACT footer */
-    .contact{
-      background:#0f172a;color:#e5e7eb;
-      padding:56px 0 40px;margin-top:10px;
-    }
-    .contact-grid{display:grid;gap:1.5rem}
-    @media (min-width: 900px){.contact-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
-    .contact-card{
-      background:rgba(15,23,42,.86);
-      border-radius:var(--radius-lg);
-      border:1px solid rgba(148,163,184,.45);
-      padding:18px;
-    }
-    label{display:block;font-size:12px;color:#cbd5f5;margin-bottom:4px}
-    input,textarea{
-      width:100%;
-      border-radius:12px;
-      border:1px solid rgba(148,163,184,.7);
-      padding:8px 10px;
-      font-size:13px;
-      font-family:inherit;
-      background:rgba(15,23,42,.96);
-      color:#e5e7eb;
-    }
-    input:focus,textarea:focus{
-      outline:none;border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.35);
-    }
-    textarea{resize:vertical;min-height:92px}
-
-    footer{
-      border-top:1px solid rgba(148,163,184,.35);
-      margin-top:28px;padding-top:14px;
-      font-size:12px;color:#9ca3af;
-      display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-    }
-    @media (max-width: 640px){
-  .insta-bar-inner{ flex-direction:column; align-items:flex-start; }
-  .insta-link{ width:100%; justify-content:space-between; }
-}
-/* Language visibility — single source of truth */
-.lang-en, .lang-kn { display: none !important; }
-
-/* Default = English */
-body:not(.kn-mode) .lang-en { display: unset !important; }
-
-/* Kannada mode */
-body.kn-mode .lang-kn { display: unset !important; }
-
-    /* FINAL OVERRIDE: force poster carousels to be horizontal */
-#programs .poster-carousel{
-  display:flex !important;
-  flex-direction:row !important;
-  flex-wrap:nowrap !important;
-  gap:14px !important;
-  overflow-x:auto !important;
-  -webkit-overflow-scrolling:touch !important;
-  scroll-snap-type:x mandatory !important;
-  padding:8px 4px 12px !important;
-}
-
-#programs .poster-carousel > img{
-  flex:0 0 auto !important;
-  width:340px !important;
-  max-width:90vw !important;
-  scroll-snap-align:start !important;
-  border-radius:14px !important;
-  border:1px solid var(--border) !important;
-  box-shadow:0 12px 28px rgba(15,23,42,.14) !important;
-  display:block !important;
-}
-
-  </style>
+/* ===== FOOTER ===== */
+footer{padding:72px 0 40px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+footer .t{font-size:13px;letter-spacing:.12em;font-weight:600;color:var(--accent);margin-bottom:8px}
+footer a{display:block;font-size:15px;margin-bottom:4px;overflow-wrap:anywhere}
+footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#4A5A53}
+</style>
 </head>
-
 <body>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Sushan Trust home">
-        <!-- Logo placeholder: upload your logo to /assets/logo.svg (or .png) -->
-       <div class="logo" aria-label="Sushan Trust logo">
-  <img src="sushanlogo.png" alt="Sushan Trust Kodlady logo" />
-</div>
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="sushanlogo.png" alt="">
+      <span><b>Sushan Trust</b><small>KODLADY · UDUPI DISTRICT</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about"><span class="en">About</span><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
+      <a href="#journey"><span class="en">Our Journey</span><span class="kn">ನಮ್ಮ ಪಯಣ</span></a>
+      <a href="#reports"><span class="en">Reports</span><span class="kn">ವರದಿಗಳು</span></a>
+      <a href="#upcoming"><span class="en">Upcoming</span><span class="kn">ಮುಂದಿನ ಯೋಜನೆಗಳು</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="kn">ಸಂಪರ್ಕ</span></a>
+      <button class="lang" type="button" id="langBtn" aria-label="Switch language / ಭಾಷೆ ಬದಲಿಸಿ">EN | ಕನ್ನಡ</button>
+    </nav>
+  </div>
+</header>
 
-<div class="brand-text">
-  <div class="brand-text-sub">Kodlady · Udupi District</div>
-<div class="brand-mission">
-  <span class="lang-en">
-    A family-led trust focused on STEM education and environmental awareness, with strong ground-level action in coastal Karnataka.
-  </span>
-  <span class="lang-kn">
-    ನಮ್ಮ ಪರಿಸರ ಮತ್ತು ಹವಾಮಾನ ಬದಲಾವಣೆಯ ಕುರಿತು ಅರಿವು ಮೂಡಿಸುವ, 
-    ಬುಡ ಮಟ್ಟದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವ ಹಾಗೂ ವೈಜ್ಞಾನಿಕ ಮನೋಭಾವನೆಯ ಶಿಕ್ಷಣಕ್ಕೆ 
-    ಒತ್ತು ಕೊಡುವ ಆಶಯಗಳನ್ನು ಹೊಂದಿರುವ ಸಂಸ್ಥೆ
-  </span>
-</div>
-</div>
-      </a>
+<main id="top">
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <img src="web/event1.jpg" alt=""><!-- Top photo: any wide photo, about 1600px wide -->
+  <div class="wrap">
+    <p class="tag"><span class="en">STEM · ENVIRONMENT · COASTAL KARNATAKA</span><span class="kn">ವಿಜ್ಞಾನ · ಪರಿಸರ · ಕರಾವಳಿ ಕರ್ನಾಟಕ</span></p>
+    <h1><span class="en">Science and nature, nurtured from Kodlady.</span><span class="kn">ಕೊಡ್ಲಾಡಿಯಿಂದ ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಕಾಳಜಿ.</span></h1>
+    <p class="lead"><span class="en">A family-driven trust supporting STEM learning and environmental responsibility among students and institutions across Udupi district.</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲೆಯ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳಲ್ಲಿ ವಿಜ್ಞಾನ ಕಲಿಕೆ ಮತ್ತು ಪರಿಸರದ ಜವಾಬ್ದಾರಿಯನ್ನು ಬೆಳೆಸುವ ಒಂದು ಕುಟುಂಬ ಟ್ರಸ್ಟ್.</span></p>
+    <div class="btns">
+      <a class="btn btn-orange" href="#journey"><span class="en">See our journey</span><span class="kn">ನಮ್ಮ ಪಯಣ ನೋಡಿ</span></a>
+      <a class="btn btn-line" href="#collaborate"><span class="en">Work with us</span><span class="kn">ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ</span></a>
+    </div>
+  </div>
+</section>
 
-      <div class="lang-toggle" aria-label="Change language">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+<!-- ===== NUMBERS (update every year) ===== -->
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <div><b>2</b><span class="en">Sushan Trust Awards given</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
+    <div><b>[000]</b><span class="en">Essays received in 2026</span><span class="kn">2026ರಲ್ಲಿ ಬಂದ ಪ್ರಬಂಧಗಳು</span></div>
+    <div><b>[00]</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
+    <div><b>1</b><span class="en">Documentary — Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ — ವಂಡ್ಸೆ SLRM</span></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="wrap split">
+    <div class="side">
+      <p class="label"><span class="en">What we do</span><span class="kn">ನಾವೇನು ಮಾಡುತ್ತೇವೆ</span></p>
+      <h2 class="h2"><span class="en">Simple, measurable work that helps talent and ideas grow.</span><span class="kn">ಪ್ರತಿಭೆ ಮತ್ತು ಆಲೋಚನೆಗಳು ಬೆಳೆಯಲು ಸರಳ, ಅಳೆಯಬಹುದಾದ ಕೆಲಸ.</span></h2>
+      <p class="muted"><span class="en">We work with schools, colleges, educators, experts and community partners across Udupi district — through financial support, mentorship, awareness programs and recognition.</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ, ಕಾಲೇಜು, ಶಿಕ್ಷಕರು, ತಜ್ಞರು ಮತ್ತು ಸಮುದಾಯದ ಜೊತೆ ಸೇರಿ — ಆರ್ಥಿಕ ನೆರವು, ಮಾರ್ಗದರ್ಶನ, ಜಾಗೃತಿ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಗೌರವದ ಮೂಲಕ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ.</span></p>
+    </div>
+    <div class="main grid">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg>
+        <h3><span class="en">Academic &amp; Research Support</span><span class="kn">ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಂಶೋಧನಾ ನೆರವು</span></h3>
+        <p><span class="en">Financial and institutional support for STEM and environmental education and research.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ಶಿಕ್ಷಣ, ಸಂಶೋಧನೆಗೆ ಆರ್ಥಿಕ ಹಾಗೂ ಸಾಂಸ್ಥಿಕ ನೆರವು.</span></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3z"/></svg>
+        <h3><span class="en">Assist the Talent</span><span class="kn">ಪ್ರತಿಭೆಗೆ ಬೆಂಬಲ</span></h3>
+        <p><span class="en">Finding promising people and groups, and giving them structured opportunities to grow.</span><span class="kn">ಭರವಸೆಯ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳನ್ನು ಗುರುತಿಸಿ, ಬೆಳೆಯಲು ಅವಕಾಶ ಒದಗಿಸುವುದು.</span></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
+        <h3><span class="en">Awareness &amp; Outreach</span><span class="kn">ಜಾಗೃತಿ ಮತ್ತು ಸಂಪರ್ಕ</span></h3>
+        <p><span class="en">Workshops, campaigns and programs on STEM and environmental challenges.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಸವಾಲುಗಳ ಬಗ್ಗೆ ಕಾರ್ಯಾಗಾರ, ಅಭಿಯಾನ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು.</span></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>
+        <h3><span class="en">Recognise Change Makers</span><span class="kn">ಬದಲಾವಣೆ ತರುವವರಿಗೆ ಗೌರವ</span></h3>
+        <p><span class="en">Honouring researchers, activists and practitioners creating real impact.</span><span class="kn">ನಿಜವಾದ ಬದಲಾವಣೆ ತರುತ್ತಿರುವ ಸಂಶೋಧಕರು, ಕಾರ್ಯಕರ್ತರು ಮತ್ತು ಸಾಧಕರನ್ನು ಗುರುತಿಸುವುದು.</span></p>
       </div>
     </div>
-  </header>
-  <!-- Instagram announcement bar -->
-  <div class="insta-bar">
-    <div class="container insta-bar-inner"> 
+  </div>
+</section>
+
+<!-- ===== OUR JOURNEY — newest year on top. To add a year, copy one <article class="year"> block ===== -->
+<section id="journey" class="journey">
+  <div class="wrap">
+    <p class="label"><span class="en">Our journey</span><span class="kn">ನಮ್ಮ ಪಯಣ</span></p>
+    <h2 class="h2"><span class="en">One year at a time.</span><span class="kn">ವರ್ಷದಿಂದ ವರ್ಷಕ್ಕೆ.</span></h2>
+
+    <!-- ----- 2027 (current year: class "now" makes the year orange) ----- -->
+    <article class="year now">
+      <div class="when"><b>2027</b><span class="en">In progress now</span><span class="kn">ಈಗ ನಡೆಯುತ್ತಿರುವುದು</span></div>
+      <div class="body grid">
+        <div class="card ongoing">
+          <span class="pill"><span class="en">ONGOING</span><span class="kn">ಚಾಲ್ತಿಯಲ್ಲಿದೆ</span></span>
+          <h3><span class="en">Plastic-Free Udupi District</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್ ಮುಕ್ತ ಉಡುಪಿ ಜಿಲ್ಲೆ</span></h3>
+          <p><span class="en">Working with schools and government bodies to cut single-use plastic. [ONE LINE ON PROGRESS]</span><span class="kn">ಶಾಲೆಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಗಳ ಜೊತೆ ಸೇರಿ ಏಕಬಳಕೆ ಪ್ಲಾಸ್ಟಿಕ್ ಕಡಿಮೆ ಮಾಡುವುದು. [ಪ್ರಗತಿಯ ಬಗ್ಗೆ ಒಂದು ಸಾಲು]</span></p>
+        </div>
+        <div class="card ongoing">
+          <span class="pill"><span class="en">ONGOING</span><span class="kn">ಚಾಲ್ತಿಯಲ್ಲಿದೆ</span></span>
+          <h3><span class="en">Research with Poorna Prajna, Udupi</span><span class="kn">ಪೂರ್ಣಪ್ರಜ್ಞ, ಉಡುಪಿ ಜೊತೆ ಸಂಶೋಧನೆ</span></h3>
+          <p><span class="en">Sponsored research with the PPC Research and Development Centre. [ONE LINE ON THE WORK]</span><span class="kn">ಪಿಪಿಸಿ ಸಂಶೋಧನೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿ ಕೇಂದ್ರದೊಂದಿಗೆ ಪ್ರಾಯೋಜಿತ ಸಂಶೋಧನೆ. [ಕೆಲಸದ ಬಗ್ಗೆ ಒಂದು ಸಾಲು]</span></p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ----- 2026 ----- -->
+    <article class="year">
+      <div class="when"><b>2026</b><span class="en">Reaching students</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳತ್ತ</span></div>
+      <div class="body grid">
+        <div class="item">
+          <!-- Posters: English set shows in EN, Kannada set in ಕನ್ನಡ -->
+          <div class="posters en">
+            <a href="english1.jpg"><img src="english1.jpg" alt="Essay contest poster 1"></a>
+            <a href="english2.jpg"><img src="english2.jpg" alt="Essay contest poster 2"></a>
+            <a href="english3.jpg"><img src="english3.jpg" alt="Essay contest poster 3"></a>
+            <a href="english4.jpg"><img src="english4.jpg" alt="Essay contest poster 4"></a>
+          </div>
+          <div class="posters kn">
+            <a href="kannada1.jpg"><img src="kannada1.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 1"></a>
+            <a href="kannada2.jpg"><img src="kannada2.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 2"></a>
+            <a href="kannada3.jpg"><img src="kannada3.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 3"></a>
+            <a href="kannada4.jpg"><img src="kannada4.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 4"></a>
+          </div>
+          <h4><span class="en">District Essay Contest</span><span class="kn">ಜಿಲ್ಲಾ ಮಟ್ಟದ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></h4>
+          <p><span class="en">Theme: environment and responsible habits. Open to schools and PU colleges across Udupi district, in English and Kannada. [ENTRIES RECEIVED, WINNERS, PRIZE DAY]</span><span class="kn">ವಿಷಯ: ಪರಿಸರ ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತ ಅಭ್ಯಾಸಗಳು. ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳಿಗೆ, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ. [ಬಂದ ಪ್ರಬಂಧಗಳು, ವಿಜೇತರು, ಬಹುಮಾನ ವಿತರಣೆ]</span></p>
+        </div>
+        <div class="item">
+          <img class="media" src="https://img.youtube.com/vi/iurcSeAAks8/hqdefault.jpg" alt="Still from the Vandse SLRM documentary" loading="lazy"><!-- YouTube thumbnail; swap for your own still if you like -->
+          <h4><span class="en">Documentary: Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></h4>
+          <p><span class="en">How Vandse Gram Panchayat's solid and liquid resource management model works.</span><span class="kn">ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಘನ ಮತ್ತು ದ್ರವ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆ ಮಾದರಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</span></p>
+          <a class="more" href="https://www.youtube.com/watch?v=iurcSeAAks8"><span class="en">Watch on YouTube →</span><span class="kn">YouTube ನಲ್ಲಿ ನೋಡಿ →</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ----- 2025 ----- -->
+    <article class="year">
+      <div class="when"><b>2025</b><span class="en">Where it began</span><span class="kn">ಆರಂಭ</span></div>
+      <div class="body">
+        <h3><span class="en">Inaugural event &amp; the first Sushan Trust Awards</span><span class="kn">ಉದ್ಘಾಟನಾ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಮೊದಲ ಪ್ರಶಸ್ತಿಗಳು</span></h3>
+        <p class="intro"><span class="en">[2–3 LINES: DATE, VENUE, CHIEF GUESTS, WHY THE TRUST WAS STARTED]</span><span class="kn">[2–3 ಸಾಲು: ದಿನಾಂಕ, ಸ್ಥಳ, ಮುಖ್ಯ ಅತಿಥಿಗಳು, ಟ್ರಸ್ಟ್ ಆರಂಭಿಸಿದ ಉದ್ದೇಶ]</span></p>
+        <div class="grid">
+          <div class="award">
+            <img src="web/awardee1.jpg" alt="Shashidhar Shetty">
+            <div>
+              <div class="what"><span class="en">Parisara Parishrami Award</span><span class="kn">ಪರಿಸರ ಪರಿಶ್ರಮಿ ಪ್ರಶಸ್ತಿ</span></div>
+              <div class="name"><span class="en">Shashidhar Shetty, NECF</span><span class="kn">ಶಶಿಧರ ಶೆಟ್ಟಿ, NECF</span></div>
+              <p><span class="en">Secretary of the National Environment Conservation Federation, for his tireless, day-and-night work for the environment.</span><span class="kn">ರಾಷ್ಟ್ರೀಯ ಪರಿಸರ ಸಂರಕ್ಷಣಾ ಒಕ್ಕೂಟದ ಕಾರ್ಯದರ್ಶಿ — ಪರಿಸರಕ್ಕಾಗಿ ಹಗಲಿರುಳು ದುಡಿಮೆಗೆ.</span></p>
+            </div>
+          </div>
+          <div class="award">
+            <img src="web/awardee2.jpg" alt="Kollegala Sharma">
+            <div>
+              <div class="what"><span class="en">Vignaana Preraka Award</span><span class="kn">ವಿಜ್ಞಾನ ಪ್ರೇರಕ ಪ್ರಶಸ್ತಿ</span></div>
+              <div class="name"><span class="en">Kollegala Sharma</span><span class="kn">ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ</span></div>
+              <p><span class="en">4,500+ science articles, 300+ radio plays and 900+ podcasts; editor of Kutuhali — for popularising science in Kannada.</span><span class="kn">4,500ಕ್ಕೂ ಹೆಚ್ಚು ವಿಜ್ಞಾನ ಲೇಖನಗಳು, 300ಕ್ಕೂ ಹೆಚ್ಚು ರೇಡಿಯೋ ನಾಟಕಗಳು, 900ಕ್ಕೂ ಹೆಚ್ಚು ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು; 'ಕುತೂಹಲಿ' ಸಂಪಾದಕ — ಕನ್ನಡದಲ್ಲಿ ವಿಜ್ಞಾನ ಜನಪ್ರಿಯಗೊಳಿಸಿದ್ದಕ್ಕೆ.</span></p>
+            </div>
+          </div>
+        </div>
+        <!-- Event photos: click opens the full photo. Add/remove <a> lines freely -->
+        <div class="gallery">
+          <a href="web/event1.jpg"><img src="web/event1.jpg" alt="Inaugural event photo 1" loading="lazy"></a>
+          <a href="web/event2.jpg"><img src="web/event2.jpg" alt="Inaugural event photo 2" loading="lazy"></a>
+          <a href="web/event3.jpg"><img src="web/event3.jpg" alt="Inaugural event photo 3" loading="lazy"></a>
+          <a href="web/event4.jpg"><img src="web/event4.jpg" alt="Inaugural event photo 4" loading="lazy"></a>
+          <a href="web/event5.jpg"><img src="web/event5.jpg" alt="Inaugural event photo 5" loading="lazy"></a>
+          <a href="web/event6.jpg"><img src="web/event6.jpg" alt="Inaugural event photo 6" loading="lazy"></a>
+          <a href="web/event7.jpg"><img src="web/event7.jpg" alt="Inaugural event photo 7" loading="lazy"></a>
+          <a href="web/event8.jpg"><img src="web/event8.jpg" alt="Inaugural event photo 8" loading="lazy"></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== REPORTS — upload the PDF next to index.html and put its name in href ===== -->
+<section id="reports" class="reports">
+  <div class="wrap split">
+    <div class="side">
+      <p class="label"><span class="en">Reports</span><span class="kn">ವರದಿಗಳು</span></p>
+      <h2 class="h2"><span class="en">What we did, in writing.</span><span class="kn">ನಾವು ಮಾಡಿದ್ದು, ಬರಹದಲ್ಲಿ.</span></h2>
+      <p class="muted"><span class="en">Each year's academic report, open for anyone to read.</span><span class="kn">ಪ್ರತಿ ವರ್ಷದ ಶೈಕ್ಷಣಿಕ ವರದಿ, ಎಲ್ಲರೂ ಓದಲು.</span></p>
+    </div>
+    <div class="main">
+      <a class="report" href="[academic-report-2025-26.pdf]" download>
+        <span><b><span class="en">Academic Report 2025–26</span><span class="kn">ಶೈಕ್ಷಣಿಕ ವರದಿ 2025–26</span></b><small>PDF · [SIZE] MB</small></span>
+        <span class="dl"><span class="en">Download ↓</span><span class="kn">ಡೌನ್‌ಲೋಡ್ ↓</span></span>
+      </a>
+      <div class="report soon">
+        <span><b><span class="en">Academic Report 2026–27</span><span class="kn">ಶೈಕ್ಷಣಿಕ ವರದಿ 2026–27</span></b></span>
+        <small><span class="en">Coming [MONTH] 2027</span><span class="kn">[ತಿಂಗಳು] 2027ರಲ್ಲಿ</span></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPCOMING ===== -->
+<section id="upcoming" class="upcoming">
+  <div class="wrap">
+    <p class="label"><span class="en">Upcoming</span><span class="kn">ಮುಂದಿನ ಯೋಜನೆಗಳು</span></p>
+    <h2 class="h2"><span class="en">What we're building toward.</span><span class="kn">ನಾವು ಸಾಗುತ್ತಿರುವ ದಿಕ್ಕು.</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Scholarships</span><span class="kn">ವಿದ್ಯಾರ್ಥಿವೇತನ</span></h3><p><span class="en">Support for promising students in STEM and environmental studies.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನದ ಭರವಸೆಯ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ನೆರವು.</span></p></div>
+      <div class="card"><h3><span class="en">Science academic support</span><span class="kn">ವಿಜ್ಞಾನ ಕಲಿಕೆಗೆ ನೆರವು</span></h3><p><span class="en">Workshops, lab exposure, mentorship and hands-on learning.</span><span class="kn">ಕಾರ್ಯಾಗಾರ, ಪ್ರಯೋಗಾಲಯದ ಅನುಭವ, ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಕೈಯಾರೆ ಕಲಿಕೆ.</span></p></div>
+      <div class="card"><h3><span class="en">Photography contest</span><span class="kn">ಛಾಯಾಚಿತ್ರ ಸ್ಪರ್ಧೆ</span></h3><p><span class="en">Nature, conservation and local environmental stories, through students' lenses.</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳ ಕ್ಯಾಮೆರಾ ಕಣ್ಣಲ್ಲಿ ಪ್ರಕೃತಿ, ಸಂರಕ್ಷಣೆ ಮತ್ತು ಸ್ಥಳೀಯ ಪರಿಸರದ ಕಥೆಗಳು.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COLLABORATE ===== -->
+<section id="collaborate" class="collab">
+  <div class="wrap split" style="align-items:flex-start">
+    <div class="side">
+      <h2 class="h2"><span class="en">Work with us.</span><span class="kn">ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ.</span></h2>
+      <p><span class="en">We welcome schools, colleges, researchers, science communicators and anyone who wants to support environmental and science education in Udupi.</span><span class="kn">ಉಡುಪಿಯಲ್ಲಿ ಪರಿಸರ ಮತ್ತು ವಿಜ್ಞಾನ ಶಿಕ್ಷಣಕ್ಕೆ ಬೆಂಬಲ ನೀಡಲು ಬಯಸುವ ಶಾಲೆ, ಕಾಲೇಜು, ಸಂಶೋಧಕರು, ವಿಜ್ಞಾನ ಸಂವಹನಕಾರರು — ಎಲ್ಲರಿಗೂ ಸ್ವಾಗತ.</span></p>
+      <div style="margin-top:24px"></div>
+      <div class="way"><b><span class="en">Schools &amp; colleges</span><span class="kn">ಶಾಲೆ ಮತ್ತು ಕಾಲೇಜುಗಳು</span></b><span><span class="en">Host a contest, workshop or awareness session.</span><span class="kn">ಸ್ಪರ್ಧೆ, ಕಾರ್ಯಾಗಾರ ಅಥವಾ ಜಾಗೃತಿ ಕಾರ್ಯಕ್ರಮ ಆಯೋಜಿಸಿ.</span></span></div>
+      <div class="way"><b><span class="en">Experts &amp; researchers</span><span class="kn">ತಜ್ಞರು ಮತ್ತು ಸಂಶೋಧಕರು</span></b><span><span class="en">Mentor students or partner on a study.</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಿ ಅಥವಾ ಅಧ್ಯಯನದಲ್ಲಿ ಜೊತೆಯಾಗಿ.</span></span></div>
+    </div>
+    <!-- Contact form — goes to the same Formspree inbox as the old site -->
+    <form class="side form" action="https://formspree.io/f/mpqqwlek" method="POST">
+      <label for="f-name"><span class="en">Your name</span><span class="kn">ಹೆಸರು</span></label>
+      <input id="f-name" type="text" name="name" required>
+      <label for="f-email"><span class="en">Your email</span><span class="kn">ಇಮೇಲ್</span></label>
+      <input id="f-email" type="email" name="email" required>
+      <label for="f-msg"><span class="en">Message</span><span class="kn">ಸಂದೇಶ</span></label>
+      <textarea id="f-msg" name="message" rows="4" required></textarea>
+      <input type="hidden" name="_subject" value="New message from Sushan Trust website">
+      <button class="btn btn-orange" type="submit"><span class="en">Send message →</span><span class="kn">ಸಂದೇಶ ಕಳುಹಿಸಿ →</span></button>
+      <small><span class="en">We use your details only to respond to you.</span><span class="kn">ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಿಮಗೆ ಉತ್ತರಿಸಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ.</span></small>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER / CONTACT ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
       <div>
-          <span class="lang-en">
-  <strong>
-    Click to watch documentary on Vandse SLRM:
-    <a href="https://www.youtube.com/watch?v=iurcSeAAks8" target="_blank" rel="noopener noreferrer">
-      Sushan Trust YouTube Channel
-    </a>
-  </strong>
-</span>
-        <span class="lang-kn">
-  <strong>
-    ವಂಡ್ಸೆ SLRM ಕುರಿತು ಸಾಕ್ಷ್ಯಚಿತ್ರವನ್ನು ವೀಕ್ಷಿಸಲು:
-    <a href="https://www.youtube.com/watch?v=iurcSeAAks8" target="_blank" rel="noopener noreferrer">
-      ಸುಶಾನ್ ಟ್ರಸ್ಟ್ YouTube ಚಾನೆಲ್
-    </a>
-  </strong>
-</span>
-        <!-- 
-        <span class="lang-en"><strong>We post regular updates on Instagram.</strong> Follow for the latest programs & photos.</span>
-        <span class="lang-kn"><strong>ಇನ್‌ಸ್ಟಾಗ್ರಾಂನಲ್ಲಿ ನಾವು ನಿಯಮಿತ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಹಾಕುತ್ತೇವೆ.</strong> ಕಾರ್ಯಕ್ರಮಗಳು/ಚಿತ್ರಗಳಿಗಾಗಿ ಫಾಲೋ ಮಾಡಿ.</span>
-        -->
+        <div style="font-family:var(--head);font-size:22px;font-weight:700;color:var(--green)">Sushan Trust, Kodlady</div>
+        <p class="muted" style="margin-top:8px">Education · STEM · Environment</p>
       </div>
-
-      <a class="insta-link" href="https://www.instagram.com/sushantrust_kodlady/" target="_blank" rel="noopener">
-        <span class="lang-en">Open Instagram</span>
-        <span class="lang-kn">ನಮ್ಮ ಇನ್ಸ್ಟಾಗ್ರಾಮ್ ಲಿಂಕ್: </span>
-        <span class="insta-handle">@sushantrust_kodlady</span>
-      </a>
+      <div>
+        <div class="t"><span class="en">EMAIL</span><span class="kn">ಇಮೇಲ್</span></div>
+        <a href="mailto:contact@sushantrustkodlady.com">contact@sushantrustkodlady.com</a>
+        <a href="mailto:submissions@sushantrustkodlady.com">submissions@sushantrustkodlady.com</a>
+      </div>
+      <div>
+        <div class="t"><span class="en">ADDRESS</span><span class="kn">ವಿಳಾಸ</span></div>
+        <p class="muted">Kodlady, Kundapur Taluk<br>Udupi District – 576283<br>Karnataka, India</p>
+      </div>
+      <div>
+        <div class="t"><span class="en">FOLLOW &amp; CALL</span><span class="kn">ಸಂಪರ್ಕ</span></div>
+        <a href="https://www.instagram.com/sushantrust_kodlady/">Instagram @sushantrust_kodlady</a>
+        <a href="https://www.youtube.com/watch?v=iurcSeAAks8">YouTube</a>
+        <a href="tel:+919740551229">+91 97405 51229</a>
+      </div>
     </div>
+    <p class="copy">© <span id="yr">2026</span> Sushan Trust, Kodlady</p>
   </div>
+</footer>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="pill">
-            <span class="pill-dot"></span>
-            <span class="lang-en">STEM · Environment · Coastal Karnataka</span>
-            <span class="lang-kn">STEM · ಪರಿಸರ · ಕರಾವಳಿ ಕರ್ನಾಟಕ</span>
-          </div>
-
-          <h1>
-            <span class="lang-en">Sushan Trust, Kodlady</span>
-            <span class="lang-kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್, ಕೊಡ್ಲಾಡಿ</span>
-          </h1>
-
-          <p class="hero-sub">
-            <span class="lang-en">
-              A family-driven philanthropic trust nurturing STEM education and environmental awareness across <strong>Udupi district</strong>.
-            </span>
-            <span class="lang-kn">
-              <strong>ಉಡುಪಿ ಜಿಲ್ಲೆ</strong>ಯಲ್ಲಿ STEM ಶಿಕ್ಷಣ ಮತ್ತು ಪರಿಸರ ಜಾಗೃತಿ ಬೆಳೆಸಲು ಸಮರ್ಪಿತ ಕುಟುಂಬ ಆಧಾರಿತ ಸೇವಾ ಟ್ರಸ್ಟ್.
-            </span>
-          </p>
-
-          <div class="hero-actions">
-            <a href="#programs" class="btn btn-primary">
-              <span class="lang-en">See what’s active now</span>
-              <span class="lang-kn">ಈಗಿನ ಕಾರ್ಯಕ್ರಮಗಳು</span>
-              →
-            </a>
-            <a href="#about" class="btn btn-ghost">
-              <span class="lang-en">About the Trust</span>
-              <span class="lang-kn">ಟ್ರಸ್ಟ್ ಕುರಿತು</span>
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-card" aria-label="Snapshot of our work">
-        <p style="font-size:14px;font-weight:800;color:var(--text-main);margin:0 0 12px;">
-            <span class="lang-en">Our focus areas</span>
-            <span class="lang-kn">ನಮ್ಮ ಕಾರ್ಯ ಕ್ಷೇತ್ರಗಳು</span>
-          </p>
-
-          <div class="mini-grid">
-  <div class="mini">
-    <div class="mini-title">🎓 <span class="lang-en">Academic & Research Support</span><span class="lang-kn">ಶೈಕ್ಷಣಿಕ & ಸಂಶೋಧನಾ ಬೆಂಬಲ</span></div>
-    <span class="lang-en">Providing financial assistance and institutional support for education and research in STEM and Environmental disciplines.</span>
-    <span class="lang-kn">STEM ಮತ್ತು ಪರಿಸರ ವಿಷಯಗಳಲ್ಲಿ ಶಿಕ್ಷಣ ಮತ್ತು ಸಂಶೋಧನೆಗೆ ಆರ್ಥಿಕ ಸಹಾಯ ಹಾಗೂ ಸಂಸ್ಥಾತ್ಮಕ ಬೆಂಬಲ ನೀಡುವುದು.</span>
-  </div>
-
-  <div class="mini">
-    <div class="mini-title">🧩 <span class="lang-en">Assist the Talent</span><span class="lang-kn">ಪ್ರತಿಭೆಗೆ ಬೆಂಬಲ</span></div>
-    <span class="lang-en">Identifying promising individuals and organizations and enabling their growth through structured opportunities.</span>
-    <span class="lang-kn">ಪ್ರತಿಭಾವಂತ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳನ್ನು ಗುರುತಿಸಿ, ಯೋಜಿತ ಅವಕಾಶಗಳ ಮೂಲಕ ಅವರ ಬೆಳವಣಿಗೆಗೆ ನೆರವು ನೀಡುವುದು.</span>
-  </div>
-
-  <div class="mini">
-    <div class="mini-title">📣 <span class="lang-en">Awareness & Outreach</span><span class="lang-kn">ಜಾಗೃತಿ & ಜನಸಂಪರ್ಕ</span></div>
-    <span class="lang-en">Driving informed public engagement through workshops, campaigns, and educational programs on STEM and environmental challenges.</span>
-    <span class="lang-kn">STEM ಮತ್ತು ಪರಿಸರ ಸವಾಲುಗಳ ಕುರಿತು ಕಾರ್ಯಾಗಾರಗಳು, ಅಭಿಯಾನಗಳು ಮತ್ತು ಶಿಕ್ಷಣ ಕಾರ್ಯಕ್ರಮಗಳ ಮೂಲಕ ಸಾರ್ವಜನಿಕ ಜಾಗೃತಿ ಹೆಚ್ಚಿಸುವುದು.</span>
-  </div>
-
-  <div class="mini">
-    <div class="mini-title">🏅 <span class="lang-en">Recognise Change Makers</span><span class="lang-kn">ಬದಲಾವಣೆ ತರುವವರನ್ನು ಗೌರವಿಸೋಣ</span></div>
-    <span class="lang-en">Recognizing researchers, activists, and practitioners who are creating measurable impact in STEM and environmental domains.</span>
-    <span class="lang-kn">STEM ಮತ್ತು ಪರಿಸರ ಕ್ಷೇತ್ರದಲ್ಲಿ ಅಳತೆಯಾಗುವ ಪರಿಣಾಮ ತರುತ್ತಿರುವ ಸಂಶೋಧಕರು, ಕಾರ್ಯಕರ್ತರು ಮತ್ತು ಕಾರ್ಯನಿರ್ವಹಕರನ್ನು ಗೌರವಿಸುವುದು.</span>
-  </div>
-</div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="container">
-        <div class="section-eyebrow">
-          <span class="lang-en">About</span>
-          <span class="lang-kn">ಪರಿಚಯ</span>
-        </div>
-        <h2 class="section-title">
-          <span class="lang-en">Supporting Science and Environmental responsibility.</span>
-          <span class="lang-kn">ಮೂಲಭೂತ ವಿಜ್ಞಾನದ ಅಧ್ಯಯನಕ್ಕೆ ಉತ್ತೇಜನ ಮತ್ತು ಪರಿಸರದ ಸಂರಕ್ಷಣೆಗೆ ಒಂದಿಷ್ಟು ಕೆಲಸ!</span>
-        </h2>
-        <p class="section-sub">
-          <span class="lang-en">
-            Sushan Trust is based in Kodlady (Kundapur taluk), working across Udupi district to strengthen STEM learning and environmental responsibility among students and institutions.
-          </span>
-          <span class="lang-kn">
-            ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಕೊಡ್ಲಾಡಿ (ಕುಂದಾಪುರ) ಮೂಲದ ಸಂಸ್ಥೆ. ಉಡುಪಿ ಜಿಲ್ಲೆಯಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳ ನಡುವೆ STEM ಕಲಿಕೆ ಹಾಗೂ ಪರಿಸರ ಜವಾಬ್ದಾರಿಯನ್ನು ಬಲಪಡಿಸುವುದು ನಮ್ಮ ಉದ್ದೇಶ.
-          </span>
-        </p>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon">🎯</div>
-           <div class="card-title">
-  <span class="lang-en">Why We Exist</span>
-  <span class="lang-kn">ನಮ್ಮ ಉದ್ದೇಶ</span>
-</div>
-<p class="card-text">
-  <span class="lang-en">Advancing equitable access to STEM and Environmental Studies by supporting learning, research, and practical opportunities that benefit society and the planet.</span>
-  <span class="lang-kn">STEM ಅಧ್ಯಯನ ಮತ್ತು ಪರಿಸರ ಸಂರಕ್ಷಣೆಗೆ ಉತ್ತೇಜನ—ಶಿಕ್ಷಣ, ಸಂಶೋಧನೆ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಕಲಿಕೆಗೆ ಬೆಂಬಲ ನೀಡುವುದು ನಮ್ಮ ಉದ್ದೇಶ.</span>
-</p>
-          </div>
-          <div class="card">
-            <div class="icon">🧭</div>
-            <div class="card-title">
-  <span class="lang-en">How We Work</span>
-  <span class="lang-kn">ನಮ್ಮ ಕಾರ್ಯ ವೈಖರಿ</span>
-</div>
-<p class="card-text">
-  <span class="lang-en">We run simple, measurable initiatives—financial support, mentorship, awareness programs, and recognition—to help talent and ideas grow into real impact.</span>
-  <span class="lang-kn">ಆರ್ಥಿಕ ನೆರವು, ಮಾರ್ಗದರ್ಶನ, ಜಾಗೃತಿ ಕಾರ್ಯಕ್ರಮಗಳು, ಸಂಬಂದಿಸಿದ ವಿಶಿಷ್ಟ ವ್ಯಕ್ತಿಗಳ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಪ್ರೋತ್ಸಾಹ.</span>
-</p>
-          </div>
-          <div class="card">
-            <div class="icon">🤝</div>
-            <div class="card-title">
-              <span class="lang-en">Who we work with</span>
-              <span class="lang-kn">ಯಾರೊಂದಿಗೆ</span>
-            </div>
-            <p class="card-text">
-              <span class="lang-en">Schools, colleges, educators, experts, and community partners in Udupi district.</span>
-              <span class="lang-kn">ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆಗಳು, ಕಾಲೇಜುಗಳು, ಶಿಕ್ಷಕರು, ತಜ್ಞರು ಮತ್ತು ಸಮುದಾಯ ಸಹಭಾಗಿಗಳು.</span>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRAMS -->
-    <section id="programs">
-      <div class="container">
-        <div class="section-eyebrow">
-          <span class="lang-en">Programs</span>
-          <span class="lang-kn">ಕಾರ್ಯಕ್ರಮಗಳು</span>
-        </div>
-
-        <h2 class="section-title">
-          <span class="lang-en">Now · Highlights · Next</span>
-          <span class="lang-kn">ಈಗ · ಮುಖ್ಯ ಕ್ಷಣಗಳು · ಮುಂದಿನದು</span>
-        </h2>
-
-        <p class="section-sub">
-          <span class="lang-en">
-            A clean view of what’s active today, what we achieved recently, and what we’re building toward.
-          </span>
-          <span class="lang-kn">
-            ಇಂದು ನಡೆಯುತ್ತಿರುವುದು, ಇತ್ತೀಚೆಗೆ ಮಾಡಿದ ಕೆಲಸಗಳು, ಮತ್ತು ಮುಂದಿನ ದಿಕ್ಕು—ಸಂಕ್ಷಿಪ್ತವಾಗಿ.
-          </span>
-        </p>
-
-        <div class="grid-2">
-          <!-- NOW -->
-          <div class="card program-block">
-            <div class="badge">🟢 <span class="lang-en">Now (2026)</span><span class="lang-kn">ಈಗ (2026)</span></div>
-
-            <div class="program-top">
-              <div>
-                <p class="program-title">
-                  <span class="lang-en">District Essay Contest</span>
-                  <span class="lang-kn">ಜಿಲ್ಲಾ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span>
-                </p>
-                <div class="program-meta">
-                  <span class="lang-en">Theme: Environment + responsible habits · Open to schools & PU</span>
-                  <span class="lang-kn">ಥೀಮ್: ಪರಿಸರ + ಜವಾಬ್ದಾರಿ ಅಭ್ಯಾಸಗಳು · ಶಾಲೆ/ಪಿಯು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ</span>
-                </div>
-                
-              </div>
-              <span class="badge gray">
-                <span class="lang-en">Open call</span>
-                <span class="lang-kn">ಅರ್ಜಿಗಳು ತೆರೆಯಲಾಗಿದೆ</span>
-              </span>
-            </div>
-            <!-- Essay contest posters -->
-             <p style="font-size:12px;color:var(--text-muted);margin:6px 0;">
-  <span class="lang-en">Tip: scroll horizontally (Shift + mouse wheel) or swipe →</span>
-  <span class="lang-kn">ಸೂಚನೆ: ಹೋರಿಜಾಂಟಲ್ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ (Shift + ಮೌಸ್ ವೀಲ್) ಅಥವಾ ಸ್ವೈಪ್ ಮಾಡಿ →</span>
-</p>
-<div class="poster-carousel lang-en">
-  <img src="english1.jpg" alt="Essay Contest Poster English 1" />
-  <img src="english2.jpg" alt="Essay Contest Poster English 2" />
-  <img src="english3.jpg" alt="Essay Contest Poster English 3" />
-  <img src="english4.jpg" alt="Essay Contest Poster English 4" />
-</div>
-
-<div class="poster-carousel lang-kn">
-  <img src="kannada1.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 1" />
-  <img src="kannada2.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 2" />
-  <img src="kannada3.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 3" />
-  <img src="kannada4.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 4" />
-</div>
-
-            <p class="card-text">
-              <span class="lang-en">
-                We are running an essay contest in 2026. Submissions and guidelines will be shared via schools. Students can email their entries to <strong>submissions@sushantrustkodlady.com</strong>.
-              </span>
-              
-            </p>
-
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#contact">
-                <span class="lang-en">Get guidelines</span>
-                <span class="lang-kn">ಮಾರ್ಗಸೂಚಿ ಪಡೆಯಿರಿ</span>
-                →
-              </a>
-              <a class="btn btn-ghost" href="#contact">
-                <span class="lang-en">Contact for submission</span>
-                <span class="lang-kn">ಸಲ್ಲಿಕೆಗೆ ಸಂಪರ್ಕ</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- HIGHLIGHTS -->
-          <div class="card program-block">
-            <div class="badge">🏅 <span class="lang-en">Highlights (2025)</span><span class="lang-kn">ಮುಖ್ಯ ಕ್ಷಣಗಳು (2025)</span></div>
-
-            <div class="program-top">
-              <div>
-                <p class="program-title">
-                  <span class="lang-en">Sushan Trust Awards</span>
-                  <span class="lang-kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span>
-                </p>
-                <div class="program-meta">
-                  <span class="lang-en">Recognising distinguished work in Environment and STEM</span>
-                  <span class="lang-kn">ಪರಿಸರ ಮತ್ತು STEM ಕ್ಷೇತ್ರದ ವಿಶಿಷ್ಟ ಕೊಡುಗೆಗೆ ಗೌರವ</span>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:grid;gap:.9rem;margin-top:.5rem;">
-              <div class="honoree">
-                <div class="honoree-photo" title="Upload photo to /assets/awardee-1.jpg">
-                  <img src="awardee1.png" alt="Awardee photo 1" onerror="this.parentElement.textContent='PHOTO'; this.remove();" />
-                </div>
-                <div>
-                  <p class="honoree-name">
-                    <span class="lang-en">Shashidhar Shetty, NECF</span>
-                    <span class="lang-kn">ಶಶಿಧರ್ ಶೆಟ್ಟಿ, NECF</span>
-                  </p>
-                  <p class="honoree-role">
-                    <span class="lang-en">Parisara Parishrami Award</span>
-                    <span class="lang-kn">ಪರಿಸರ ಪರಿಶ್ರಮಿ ಪ್ರಶಸ್ತಿ</span>
-                  </p>
-                  <p class="honoree-desc">
-                    <span class="lang-en">While many people believe that the environment around us must be protected and its degradation prevented, only a handful in this world are willing to commit themselves fully—day and night—devoting a significant part of their lives to this cause. In this regard, the efforts of the National Environment Conservation Federation (NECF) and its Secretary, Mr. Shashidhara Shetty, are truly inspiring. </span>
-                    <span class="lang-kn">ನಮ್ಮ ಸುತ್ತಲಿನ ಪರಿಸರವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಬೇಕು; ಅದು ಹದಗೆಡುವುದನ್ನು ತಡೆಯಬೇಕು ಎಂಬ ಧೋರಣೆ ಇರುವವರು ಸಾಕಷ್ಟು ಇದ್ದರೂ ಅದಕ್ಕಾಗಿ ಪಣತೊಟ್ಟು ಹಗಲಿರುಳು ಅದರ ಕುರಿತು ಕಾಳಜಿ ವಹಿಸುತ್ತಾ ತಮ್ಮ ಜೀವನದ ಹೆಚ್ಚಿನ ಸಮಯವನ್ನು ಅದಕ್ಕಾಗಿ ಧಾರೆ ಎರೆಯುವುದು ಈ ಜಗತ್ತಿನಲ್ಲಿ ಬೆರಳೆಣಿಕೆಯ ಮಂದಿ ಮಾತ್ರ. ರಾಷ್ಟ್ರೀಯ ಪರಿಸರ ಸಂರಕ್ಷಣಾ ಒಕ್ಕೂಟ ಸಂಸ್ಥೆ (NECF) ಮತ್ತು ಅದರ ಕಾರ್ಯದರ್ಶಿಗಳಾದ ಶ್ರೀ ಶಶಿಧರ ಶೆಟ್ಟಿ ಅವರ ಪರಿಶ್ರಮ ಈ ನಿಟ್ಟಿನಲ್ಲಿ ಸ್ಪೂರ್ತಿದಾಯಕ.  </span>
-                  </p>
-                </div>
-              </div>
-
-              <div class="honoree">
-                <div class="honoree-photo" title="Upload photo to /assets/awardee-2.jpg">
-                  <img src="awardee2.png" alt="Awardee photo 2" onerror="this.parentElement.textContent='PHOTO'; this.remove();" />
-                </div>
-                <div>
-                  <p class="honoree-name">
-                    <span class="lang-en">Kollegal Sharma</span>
-                    <span class="lang-kn">ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ </span>
-                  </p>
-                  <p class="honoree-role">
-                    <span class="lang-en">Vignaana Preraka Award</span>
-                    <span class="lang-kn">ವಿಜ್ಞಾನ ಪ್ರೇರಕ ಪ್ರಶಸ್ತಿ</span>
-                  </p>
-                  <p class="honoree-desc">
-                    <span class="lang-en">With more than 4,500 science articles, over 300 radio plays, and more than 900 science podcasts to his credit—and as the editor of Kutuhali, a Kannada monthly magazine, as well as a trainer in science writing workshops—Mr. Kollegala Sharma has carried out sustained and tireless work in popularising science.</span>
-                    <span class="lang-kn">4500 ಕ್ಕೂ ಹೆಚ್ಚು ವಿಜ್ಞಾನ ಲೇಖನಗಳನ್ನು, 300 ಕ್ಕೂ ಹೆಚ್ಚು ರೇಡಿಯೋ ನಾಟಕಗಳನ್ನು , 900 ಕ್ಕೂ ಹೆಚ್ಚು ವಿಜ್ಞಾನದ ಪಾಡ್ ಕಾಸ್ಟ್ ಗಳನ್ನಲ್ಲದೆ, ವಿಜ್ಞಾನ ಬರವಣಿಗೆಯ ತರಬೇತಿ ಕಮ್ಮಟಗಳು ಮತ್ತು ಕುತೂಹಲಿ  ಕನ್ನಡ ಮಾಸ ಪತ್ರಿಕೆಯ ಸಂಪಾದಕರು ಆಗಿರುವ ತಮ್ಮದು ವಿಜ್ಞಾನವನ್ನು ಪ್ರಚಲಿತ ಮಾಡುವಲ್ಲಿ ಶ್ರೀ ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ ಅವರದ್ದು ಅವಿರತವಾದ ಕೆಲಸ.</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div style="margin-top:14px">
-              <div class="badge gray">
-                <span class="lang-en">Inaugural Event photos</span>
-                <span class="lang-kn">ಕಾರ್ಯಕ್ರಮದ ಚಿತ್ರಗಳು</span>
-              </div>
-              <div class="gallery" aria-label="Awards event photo gallery">
-                <div class="shot"><img src="event1.png" alt="Awards photo 1" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event2.png" alt="Awards photo 2" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event3.png" alt="Awards photo 3" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event4.png" alt="Awards photo 4" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event5.png" alt="Awards photo 1" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event6.png" alt="Awards photo 2" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event7.png" alt="Awards photo 3" onerror="this.remove();" /></div>
-                <div class="shot"><img src="event8.png" alt="Awards photo 4" onerror="this.remove();" /></div>
-              </div>
-          
-            </div>
-          </div>
-        </div>
-
-        <!-- NEXT -->
-        <div class="card" style="margin-top:1rem;">
-          <div class="badge gray">🔭 <span class="lang-en">Next (planned)</span><span class="lang-kn">ಮುಂದಿನದು (ಯೋಜನೆ)</span></div>
-          <div class="grid-3" style="margin-top:.6rem;">
-            <div class="card" style="box-shadow:none;">
-              <div class="icon">🎓</div>
-              <div class="card-title">
-                <span class="lang-en">Scholarships</span>
-                <span class="lang-kn">ವಿದ್ಯಾರ್ಥಿ ವೇತನ</span>
-              </div>
-              <p class="card-text">
-                <span class="lang-en">Support for promising students in STEM and Environmental Studies.</span>
-                <span class="lang-kn">STEM ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನದಲ್ಲಿರುವ ಪ್ರತಿಭಾವಂತ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಬೆಂಬಲ.</span>
-              </p>
-            </div>
-            <div class="card" style="box-shadow:none;">
-              <div class="icon">🧪</div>
-              <div class="card-title">
-                <span class="lang-en">Science academic support</span>
-                <span class="lang-kn">ವಿಜ್ಞಾನ ಶೈಕ್ಷಣಿಕ ಬೆಂಬಲ</span>
-              </div>
-              <p class="card-text">
-                <span class="lang-en">Workshops, lab exposure, mentorship and practical learning.</span>
-                <span class="lang-kn">ಕಾರ್ಯಾಗಾರಗಳು, ಲ್ಯಾಬ್ ಅನುಭವ, ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಕಲಿಕೆ.</span>
-              </p>
-            </div>
-            <div class="card" style="box-shadow:none;">
-              <div class="icon">📷</div>
-              <div class="card-title">
-                <span class="lang-en">Photography contest</span>
-                <span class="lang-kn">ಛಾಯಾಗ್ರಹಣ ಸ್ಪರ್ಧೆ</span>
-              </div>
-              <p class="card-text">
-                <span class="lang-en">Showcasing nature, conservation and local environmental stories.</span>
-                <span class="lang-kn">ಪ್ರಕೃತಿ, ಸಂರಕ್ಷಣೆ ಮತ್ತು ಸ್ಥಳೀಯ ಪರಿಸರ ಕಥೆಗಳ ಪ್ರದರ್ಶನ.</span>
-              </p>
-            </div>
-          </div>
-
-          <p class="card-text" style="margin-top:12px">
-            <span class="lang-en"><strong>Note:</strong> These initiatives are evolving. We welcome ideas and suggestions as we shape each program.</span>
-            <span class="lang-kn"><strong>ಸೂಚನೆ:</strong> ಇವು ಯೋಜಿತ ಕಾರ್ಯಕ್ರಮಗಳು. ಖಚಿತವಾದ ಮಾಹಿತಿಗಳನ್ನು ಮುಂದಿನ ದಿನಗಳಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುವುದು.</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="section-eyebrow">
-          <span class="lang-en" style="color:#a7f3d0;">Contact</span>
-          <span class="lang-kn" style="color:#a7f3d0;">ಸಂಪರ್ಕ</span>
-        </div>
-
-        <h2 class="section-title" style="color:#e5e7eb;">
-          <span class="lang-en">Reach out for collaborations and submissions</span>
-          <span class="lang-kn">ಸಹಯೋಗ ಮತ್ತು ಸಲ್ಲಿಕೆಗಾಗಿ ಸಂಪರ್ಕಿಸಿ</span>
-        </h2>
-
-        <p class="section-sub" style="color:#9ca3af;">
-          <span class="lang-en">Based in Kodlady, Udupi district. We welcome partnerships with schools, colleges, educators and community groups.</span>
-          <span class="lang-kn">ಕೊಡ್ಲಾಡಿ, ಉಡುಪಿ ಜಿಲ್ಲೆ. ಶಾಲೆಗಳು, ಕಾಲೇಜುಗಳು, ಶಿಕ್ಷಕರು ಹಾಗೂ ಸಮುದಾಯ ಗುಂಪುಗಳ ಸಹಕಾರ ಸ್ವಾಗತ.</span>
-        </p>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div style="margin-bottom:12px;">
-              <div style="font-size:13px;font-weight:800;margin-bottom:4px;">
-                <span class="lang-en">Email</span><span class="lang-kn">ಇಮೇಲ್</span>
-              </div>
-              <div style="font-size:14px;">contact@sushantrustkodlady.com</div>
-            </div>
-
-            <div style="margin-bottom:12px;">
-              <div style="font-size:13px;font-weight:800;margin-bottom:4px;">
-                <span class="lang-en">Address</span><span class="lang-kn">ವಿಳಾಸ</span>
-              </div>
-           <div style="font-size:14px;color:#e5e7eb;line-height:1.6;">
-  Kodlady<br/>
-  Kundapur Taluk<br/>
-  Udupi District – 576283<br/>
-  Karnataka, India
-</div>
-
-<div style="margin-top:10px;font-size:14px;">
-  <span class="lang-en"><strong>Phone:</strong></span>
-  <span class="lang-kn"><strong>ದೂರವಾಣಿ:</strong></span>
-  <a href="tel:+919740551229" style="color:#a7f3d0;text-decoration:none;">
-    9740551229
-  </a>
-</div>
-            </div>
-
-            
-          </div>
-
-          <form class="contact-card"
-      action="https://formspree.io/f/mpqqwlek"
-      method="POST">
-            <div style="margin-bottom:12px;">
-              <label><span class="lang-en">Your Name</span><span class="lang-kn">ಹೆಸರು</span></label>
-              <input type="text" name="name" required />
-            </div>
-            <div style="margin-bottom:12px;">
-              <label>Your Email</label>
-              <input type="email" name="email" required />
-            </div>
-            <div style="margin-bottom:16px;">
-              <label><span class="lang-en">Message</span><span class="lang-kn">ಸಂದೇಶ</span></label>
-              <textarea name="message" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-              <span class="lang-en">Send message</span>
-              <span class="lang-kn">ಸಂದೇಶ ಕಳುಹಿಸಿ</span>
-              →
-            </button>
-            <input type="hidden" name="_subject" value="New message from Sushan Trust website">
-<input type="hidden" name="_replyto">
-<p style="font-size:11px;color:#9ca3af;margin-top:8px;">
-  <span class="lang-en">We use your details only to respond to your query.</span>
-  <span class="lang-kn">ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.</span>
-</p>
-          </form>
-        </div>
-
-        <footer>
-          <div>© <span id="year"></span> Sushan Trust, Kodlady.</div>
-          <div>
-            <span class="lang-en">Education · STEM · Environment</span>
-            <span class="lang-kn">ಶಿಕ್ಷಣ · STEM · ಪರಿಸರ</span>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // footer year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // language toggle (fixed)
-    const buttons = document.querySelectorAll('.lang-btn');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        if (lang === 'kn') document.body.classList.add('kn-mode');
-        else document.body.classList.remove('kn-mode');
-        buttons.forEach(b => b.classList.toggle('active', b === btn));
-      });
-    });
-    // poster carousel drag-scroll (desktop)
-document.querySelectorAll('.poster-carousel').forEach(carousel => {
-  let isDown = false, startX = 0, scrollLeft = 0;
-
-  carousel.addEventListener('mousedown', (e) => {
-    isDown = true;
-    carousel.style.cursor = 'grabbing';
-    startX = e.pageX - carousel.getBoundingClientRect().left;
-    scrollLeft = carousel.scrollLeft;
-  });
-
-  window.addEventListener('mouseup', () => {
-    isDown = false;
-    carousel.style.cursor = 'grab';
-  });
-
-  carousel.addEventListener('mouseleave', () => {
-    isDown = false;
-    carousel.style.cursor = 'grab';
-  });
-
-  carousel.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - carousel.getBoundingClientRect().left;
-    const walk = (x - startX) * 1.2;
-    carousel.scrollLeft = scrollLeft - walk;
-  });
-
-  carousel.style.cursor = 'grab';
-});
-  </script>
+<script>
+// Language switch — remembers the visitor's choice
+(function(){
+  var root=document.documentElement, btn=document.getElementById('langBtn');
+  function set(kn){root.classList.toggle('kn',kn);root.lang=kn?'kn':'en';try{localStorage.setItem('stk-lang',kn?'kn':'en')}catch(e){}}
+  try{if(localStorage.getItem('stk-lang')==='kn')set(true)}catch(e){}
+  btn.addEventListener('click',function(){set(!root.classList.contains('kn'))});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>

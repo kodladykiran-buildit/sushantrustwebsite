@@ -14,8 +14,7 @@
      1600px wide (under ~300 KB) in web/ and put its name in src="…".
   4. NEW YEAR: copy one whole <article class="year"> … </article>
      block in "OUR JOURNEY", paste it on top, change the year.
-  5. NEW REPORT: copy one <a class="report"> … </a> block.
-  6. Colours and fonts are in :root at the top of <style>.
+  5. Colours and fonts are in :root at the top of <style>.
   Sections are marked with  ===== SECTION NAME =====
   ============================================================
 -->
@@ -148,7 +147,7 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .report small{color:#4A5A53}
 .report .dl{font-weight:600;color:var(--accent);white-space:nowrap}
 .report.soon{background:transparent;border-style:dashed;border-color:#C9C3B4}
-.upcoming{padding:48px 0 96px}
+.upcoming{padding:96px 0}
 .upcoming .card h3{font-size:21px;margin:0 0 8px}
 
 /* ===== COLLABORATE ===== */
@@ -184,7 +183,6 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
     <nav aria-label="Main">
       <a href="#about"><span class="en">About</span><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
       <a href="#journey"><span class="en">Our Journey</span><span class="kn">ನಮ್ಮ ಪಯಣ</span></a>
-      <a href="#reports"><span class="en">Reports</span><span class="kn">ವರದಿಗಳು</span></a>
       <a href="#upcoming"><span class="en">Upcoming</span><span class="kn">ಮುಂದಿನ ಯೋಜನೆಗಳು</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="kn">ಸಂಪರ್ಕ</span></a>
       <button class="lang" type="button" id="langBtn" aria-label="Switch language / ಭಾಷೆ ಬದಲಿಸಿ">EN | ಕನ್ನಡ</button>
@@ -212,8 +210,8 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <section class="stats" aria-label="At a glance">
   <div class="wrap">
     <div><b>2</b><span class="en">Sushan Trust Awards given</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
-    <div><b>[000]</b><span class="en">Essays received in 2026</span><span class="kn">2026ರಲ್ಲಿ ಬಂದ ಪ್ರಬಂಧಗಳು</span></div>
-    <div><b>[00]</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
+    <div><b>105</b><span class="en">Essays received in 2026</span><span class="kn">2026ರಲ್ಲಿ ಬಂದ ಪ್ರಬಂಧಗಳು</span></div>
+    <div><b>350+</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
     <div><b>1</b><span class="en">Documentary — Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ — ವಂಡ್ಸೆ SLRM</span></div>
   </div>
 </section>
@@ -265,11 +263,6 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
           <span class="pill"><span class="en">ONGOING</span><span class="kn">ಚಾಲ್ತಿಯಲ್ಲಿದೆ</span></span>
           <h3><span class="en">Plastic-Free Udupi District</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್ ಮುಕ್ತ ಉಡುಪಿ ಜಿಲ್ಲೆ</span></h3>
           <p><span class="en">Working with schools and government bodies to cut single-use plastic. [ONE LINE ON PROGRESS]</span><span class="kn">ಶಾಲೆಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಗಳ ಜೊತೆ ಸೇರಿ ಏಕಬಳಕೆ ಪ್ಲಾಸ್ಟಿಕ್ ಕಡಿಮೆ ಮಾಡುವುದು. [ಪ್ರಗತಿಯ ಬಗ್ಗೆ ಒಂದು ಸಾಲು]</span></p>
-        </div>
-        <div class="card ongoing">
-          <span class="pill"><span class="en">ONGOING</span><span class="kn">ಚಾಲ್ತಿಯಲ್ಲಿದೆ</span></span>
-          <h3><span class="en">Research with Poorna Prajna, Udupi</span><span class="kn">ಪೂರ್ಣಪ್ರಜ್ಞ, ಉಡುಪಿ ಜೊತೆ ಸಂಶೋಧನೆ</span></h3>
-          <p><span class="en">Sponsored research with the PPC Research and Development Centre. [ONE LINE ON THE WORK]</span><span class="kn">ಪಿಪಿಸಿ ಸಂಶೋಧನೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿ ಕೇಂದ್ರದೊಂದಿಗೆ ಪ್ರಾಯೋಜಿತ ಸಂಶೋಧನೆ. [ಕೆಲಸದ ಬಗ್ಗೆ ಒಂದು ಸಾಲು]</span></p>
         </div>
       </div>
     </article>
@@ -344,27 +337,6 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
   </div>
 </section>
 
-<!-- ===== REPORTS — upload the PDF next to index.html and put its name in href ===== -->
-<section id="reports" class="reports">
-  <div class="wrap split">
-    <div class="side">
-      <p class="label"><span class="en">Reports</span><span class="kn">ವರದಿಗಳು</span></p>
-      <h2 class="h2"><span class="en">What we did, in writing.</span><span class="kn">ನಾವು ಮಾಡಿದ್ದು, ಬರಹದಲ್ಲಿ.</span></h2>
-      <p class="muted"><span class="en">Each year's academic report, open for anyone to read.</span><span class="kn">ಪ್ರತಿ ವರ್ಷದ ಶೈಕ್ಷಣಿಕ ವರದಿ, ಎಲ್ಲರೂ ಓದಲು.</span></p>
-    </div>
-    <div class="main">
-      <a class="report" href="[academic-report-2025-26.pdf]" download>
-        <span><b><span class="en">Academic Report 2025–26</span><span class="kn">ಶೈಕ್ಷಣಿಕ ವರದಿ 2025–26</span></b><small>PDF · [SIZE] MB</small></span>
-        <span class="dl"><span class="en">Download ↓</span><span class="kn">ಡೌನ್‌ಲೋಡ್ ↓</span></span>
-      </a>
-      <div class="report soon">
-        <span><b><span class="en">Academic Report 2026–27</span><span class="kn">ಶೈಕ್ಷಣಿಕ ವರದಿ 2026–27</span></b></span>
-        <small><span class="en">Coming [MONTH] 2027</span><span class="kn">[ತಿಂಗಳು] 2027ರಲ್ಲಿ</span></small>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== UPCOMING ===== -->
 <section id="upcoming" class="upcoming">
   <div class="wrap">
@@ -416,7 +388,6 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
       <div>
         <div class="t"><span class="en">EMAIL</span><span class="kn">ಇಮೇಲ್</span></div>
         <a href="mailto:contact@sushantrustkodlady.com">contact@sushantrustkodlady.com</a>
-        <a href="mailto:submissions@sushantrustkodlady.com">submissions@sushantrustkodlady.com</a>
       </div>
       <div>
         <div class="t"><span class="en">ADDRESS</span><span class="kn">ವಿಳಾಸ</span></div>

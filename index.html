@@ -176,9 +176,10 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .story a:hover img{transform:scale(1.04)}
 @media (min-width:700px){.story{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.story a.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}.story a.wide{grid-column:span 2;aspect-ratio:auto}.story a.wide img,.story a.big img{position:absolute;inset:0}}
 @media (max-width:699px){.story a.wide,.story a.big{grid-column:1/-1;aspect-ratio:2/1}}
-.story .cap{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3;color:#fff;background:rgba(9,34,26,.86)}
+.gallery a{position:relative}
+.story .cap,.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3;color:#fff;background:rgba(9,34,26,.86)}
 @media (prefers-reduced-motion:reduce){.story img{transition:none}}
-@media (max-width:699px){.story .cap{font-size:11.5px;padding:5px 7px}.story .cap>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:699px){.story .cap,.gallery .cap{font-size:11.5px;padding:5px 7px}.story .cap>span,.gallery .cap>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .news{padding:96px 0 0}
 .news .src{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
 .newslink{text-decoration:none;color:inherit;display:block}.newslink:hover{border-color:var(--green)}
@@ -470,14 +471,14 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
         </div>
         <!-- Event photos: click opens the full photo. Add/remove <a> lines freely -->
         <div class="gallery">
-          <a href="web/event1.jpg"><img src="web/event1.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event2.jpg"><img src="web/event2.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event3.jpg"><img src="web/event3.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event4.jpg"><img src="web/event4.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event5.jpg"><img src="web/event5.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event6.jpg"><img src="web/event6.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event7.jpg"><img src="web/event7.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
-          <a href="web/event8.jpg"><img src="web/event8.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event1.jpg"><img src="web/event1.jpg" alt="Lighting the lamp — launch of Sushan Trust" loading="lazy"><span class="cap"><span class="en">Lighting the lamp — launch of Sushan Trust</span><span class="kn">ದೀಪ ಬೆಳಗಿಸಿ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಉದ್ಘಾಟನೆ</span></span></a>
+          <a href="web/event2.jpg"><img src="web/event2.jpg" alt="Guests on stage at the launch" loading="lazy"><span class="cap"><span class="en">Guests on stage at the launch</span><span class="kn">ಉದ್ಘಾಟನಾ ಸಮಾರಂಭದಲ್ಲಿ ಅತಿಥಿಗಳು</span></span></a>
+          <a href="web/event3.jpg"><img src="web/event3.jpg" alt="On the dais" loading="lazy"><span class="cap"><span class="en">On the dais</span><span class="kn">ವೇದಿಕೆಯಲ್ಲಿ ಗಣ್ಯರು</span></span></a>
+          <a href="web/event4.jpg"><img src="web/event4.jpg" alt="Sushan Trust, Kodlady" loading="lazy"><span class="cap"><span class="en">Sushan Trust, Kodlady</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್, ಕೊಡ್ಲಾಡಿ</span></span></a>
+          <a href="web/event5.jpg"><img src="web/event5.jpg" alt="Vignaana Preraka Award — Kollegala Sharma" loading="lazy"><span class="cap"><span class="en">Vignaana Preraka Award — Kollegala Sharma</span><span class="kn">ವಿಜ್ಞಾನ ಪ್ರೇರಕ ಪ್ರಶಸ್ತಿ — ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ</span></span></a>
+          <a href="web/event6.jpg"><img src="web/event6.jpg" alt="Vignaana Preraka Award — Kollegala Sharma" loading="lazy"><span class="cap"><span class="en">Vignaana Preraka Award — Kollegala Sharma</span><span class="kn">ವಿಜ್ಞಾನ ಪ್ರೇರಕ ಪ್ರಶಸ್ತಿ — ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ</span></span></a>
+          <a href="web/event7.jpg"><img src="web/event7.jpg" alt="Parisara Parishrami Award — Shashidhar Shetty, NECF" loading="lazy"><span class="cap"><span class="en">Parisara Parishrami Award — Shashidhar Shetty, NECF</span><span class="kn">ಪರಿಸರ ಪರಿಶ್ರಮಿ ಪ್ರಶಸ್ತಿ — ಶಶಿಧರ ಶೆಟ್ಟಿ, NECF</span></span></a>
+          <a href="web/event8.jpg"><img src="web/event8.jpg" alt="Parisara Parishrami Award — Shashidhar Shetty, NECF" loading="lazy"><span class="cap"><span class="en">Parisara Parishrami Award — Shashidhar Shetty, NECF</span><span class="kn">ಪರಿಸರ ಪರಿಶ್ರಮಿ ಪ್ರಶಸ್ತಿ — ಶಶಿಧರ ಶೆಟ್ಟಿ, NECF</span></span></a>
         </div>
       </div>
     </article>

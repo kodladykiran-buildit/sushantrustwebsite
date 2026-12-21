@@ -176,13 +176,28 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .story a:hover img{transform:scale(1.04)}
 @media (min-width:700px){.story{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.story a.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}.story a.wide{grid-column:span 2;aspect-ratio:auto}.story a.wide img,.story a.big img{position:absolute;inset:0}}
 @media (max-width:699px){.story a.wide,.story a.big{grid-column:1/-1;aspect-ratio:2/1}}
-.story .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(9,34,26,.85))}
+.story .cap{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3;color:#fff;background:rgba(9,34,26,.86)}
 @media (prefers-reduced-motion:reduce){.story img{transition:none}}
-@media (max-width:699px){.story .cap{font-size:11px;padding:16px 8px 6px}}
+@media (max-width:699px){.story .cap{font-size:11.5px;padding:5px 7px}.story .cap>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .news{padding:96px 0 0}
 .news .src{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
 .newslink{text-decoration:none;color:inherit;display:block}.newslink:hover{border-color:var(--green)}
 .news .card h3{font-size:19px;margin:0 0 8px}
+
+/* ===== PHOTO VIEWER ===== */
+.lb{position:fixed;inset:0;z-index:100;background:#06140f;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 16px}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(1200px,100%);width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:6px}
+.lb figcaption{color:#fff;font-size:17px;font-weight:600;text-align:center;line-height:1.4;padding:0 56px}
+.lb .count{color:#9FC2B3;font-size:13px;font-weight:500;display:block;margin-top:4px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb .x{top:10px;right:12px}
+.lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb .next{right:12px;top:50%;transform:translateY(-50%)}
+@media (max-width:699px){.lb .prev,.lb .next{top:auto;bottom:14px;transform:none}.lb figcaption{font-size:15px;padding:0 4px 60px}.lb img{max-height:calc(100vh - 220px)}}
+body.lb-on{overflow:hidden}
 
 /* ===== UPCOMING ===== */
 .reports{padding:96px 0 48px}
@@ -455,14 +470,14 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
         </div>
         <!-- Event photos: click opens the full photo. Add/remove <a> lines freely -->
         <div class="gallery">
-          <a href="web/event1.jpg"><img src="web/event1.jpg" alt="Inaugural event photo 1" loading="lazy"></a>
-          <a href="web/event2.jpg"><img src="web/event2.jpg" alt="Inaugural event photo 2" loading="lazy"></a>
-          <a href="web/event3.jpg"><img src="web/event3.jpg" alt="Inaugural event photo 3" loading="lazy"></a>
-          <a href="web/event4.jpg"><img src="web/event4.jpg" alt="Inaugural event photo 4" loading="lazy"></a>
-          <a href="web/event5.jpg"><img src="web/event5.jpg" alt="Inaugural event photo 5" loading="lazy"></a>
-          <a href="web/event6.jpg"><img src="web/event6.jpg" alt="Inaugural event photo 6" loading="lazy"></a>
-          <a href="web/event7.jpg"><img src="web/event7.jpg" alt="Inaugural event photo 7" loading="lazy"></a>
-          <a href="web/event8.jpg"><img src="web/event8.jpg" alt="Inaugural event photo 8" loading="lazy"></a>
+          <a href="web/event1.jpg"><img src="web/event1.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event2.jpg"><img src="web/event2.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event3.jpg"><img src="web/event3.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event4.jpg"><img src="web/event4.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event5.jpg"><img src="web/event5.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event6.jpg"><img src="web/event6.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event7.jpg"><img src="web/event7.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
+          <a href="web/event8.jpg"><img src="web/event8.jpg" alt="Launch of Sushan Trust · 25 January 2025" loading="lazy"></a>
         </div>
       </div>
     </article>
@@ -553,6 +568,14 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
   </div>
 </footer>
 
+<!-- Photo viewer (opens when a photo is tapped) -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="x" aria-label="Close">✕</button>
+  <button type="button" class="prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="next" aria-label="Next photo">›</button>
+</div>
+
 <script>
 // Language switch — remembers the visitor's choice
 (function(){
@@ -568,6 +591,47 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
   function stop(){ clearInterval(timer); timer=null; }
   if(still.addEventListener) still.addEventListener('change',function(){ still.matches?stop():go(); });
   go();
+
+  // Photo viewer: tap a photo to open it, then use arrows, swipe or keyboard
+  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('figcaption');
+  var list=[], idx=0, lastFocus=null;
+  function capOf(a){
+    var c=a.querySelector('.cap'); var kn=root.classList.contains('kn');
+    if(c){ var sp=c.querySelector(kn?'.kn':'.en'); return (sp||c).textContent; }
+    var im=a.querySelector('img'); return im?im.alt:'';
+  }
+  function show(i){
+    idx=(i+list.length)%list.length; var a=list[idx];
+    lbImg.src=a.getAttribute('href'); lbImg.alt=capOf(a);
+    lbCap.textContent=capOf(a);
+    var n=document.createElement('span'); n.className='count'; n.textContent=(idx+1)+' / '+list.length; lbCap.appendChild(n);
+    var one=list.length<2; lb.querySelector('.prev').hidden=one; lb.querySelector('.next').hidden=one;
+  }
+  function open(group,a){
+    list=[].filter.call(document.querySelectorAll(group),function(x){return x.offsetParent!==null;});
+    lastFocus=a; lb.hidden=false; lb.classList.add('open'); document.body.classList.add('lb-on');
+    show(list.indexOf(a)); lb.querySelector('.x').focus();
+  }
+  function close(){ lb.classList.remove('open'); lb.hidden=true; document.body.classList.remove('lb-on'); lbImg.removeAttribute('src'); if(lastFocus) lastFocus.focus(); }
+  ['.story a','.gallery a','.posters a'].forEach(function(g){
+    document.querySelectorAll(g).forEach(function(a){
+      a.addEventListener('click',function(e){ e.preventDefault(); open(g,a); });
+    });
+  });
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.prev').addEventListener('click',function(){show(idx-1)});
+  lb.querySelector('.next').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  lb.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') show(idx-1);
+    else if(e.key==='ArrowRight') show(idx+1);
+    else if(e.key==='Tab'){ var f=[].filter.call(lb.querySelectorAll('button'),function(b){return !b.hidden;}); var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();} }
+  });
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) show(idx+(dx<0?1:-1)); tx=null; });
 })();
 </script>
 </body>

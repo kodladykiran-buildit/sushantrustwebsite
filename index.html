@@ -162,6 +162,15 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .agenda>div{background:#fff;border-radius:12px;padding:16px 18px}
 .agenda b{display:block;font-family:var(--head);color:var(--green);font-size:16px;margin-bottom:4px}
 .agenda span{font-size:14px;color:var(--muted)}
+.sub{font-family:var(--head);font-size:17px;color:var(--green);margin:28px 0 12px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.story a{position:relative;display:block;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--mint);text-decoration:none}
+.story img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.story a:hover img{transform:scale(1.04)}
+@media (min-width:700px){.story{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.story a.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+.story .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(9,34,26,.85))}
+@media (prefers-reduced-motion:reduce){.story img{transition:none}}
+@media (max-width:699px){.story .cap{font-size:11px;padding:16px 8px 6px}}
 .news{padding:96px 0 0}
 .news .src{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
 .news .card h3{font-size:19px;margin:0 0 8px}
@@ -374,6 +383,23 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
             <div><b><span class="en">Film release</span><span class="kn">ಕಿರುಚಿತ್ರ ಬಿಡುಗಡೆ</span></b><span><span class="en">Vandse SLRM documentary, released by Udayakumar Shetty</span><span class="kn">ವಂಡ್ಸೆ SLRM ಕಿರುಚಿತ್ರ — ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಅವರಿಂದ ಬಿಡುಗಡೆ</span></span></div>
             <div><b><span class="en">Panel on climate change</span><span class="kn">ಜಾಗತಿಕ ಹವಾಮಾನ ವೈಪರೀತ್ಯ: ವಿಚಾರ ಗೋಷ್ಠಿ</span></b><span><span class="en">Nagaraj Koove, environmental thinker and writer; Dr Varadesh Hiregange, former Director, Manipal Institute of Communication, Gandhian Studies Centre, Udupi. Anchored by Arun Shetty, Kodlady</span><span class="kn">ನಾಗರಾಜ ಕೂವೆ, ಪರಿಸರ ಚಿಂತಕರು ಮತ್ತು ಲೇಖಕರು; ಡಾ. ವರದೇಶ ಹಿರೇಗಂಗೆ, ಪೂರ್ವ ನಿರ್ದೇಶಕರು, ಮಣಿಪಾಲ ಸಂವಹನ ಸಂಸ್ಥೆ, ಗಾಂಧಿ ಅಧ್ಯಯನ ಕೇಂದ್ರ, ಉಡುಪಿ. ಸಮನ್ವಯ: ಅರುಣ್ ಶೆಟ್ಟಿ, ಕೊಡ್ಲಾಡಿ</span></span></div>
             <div><b><span class="en">Schools honoured</span><span class="kn">ಶಾಲೆಗಳಿಗೆ ಸನ್ಮಾನ</span></b><span><span class="en">Head teachers of Government Higher Primary School, Nallur (Karkala) and Government Higher Primary School, Kakkunje (Brahmavara), for outstanding environmental work</span><span class="kn">ಪರಿಸರ ಸಂರಕ್ಷಣೆಯಲ್ಲಿ ವಿಶಿಷ್ಟ ಸಾಧನೆಗಾಗಿ ಕಾರ್ಕಳದ ನಲ್ಲೂರು ಹಾಗೂ ಬ್ರಹ್ಮಾವರದ ಕಕ್ಕುಂಜೆ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆಗಳ ಮುಖ್ಯ ಶಿಕ್ಷಕರಿಗೆ ಸನ್ಮಾನ</span></span></div>
+          </div>
+          <h5 class="sub"><span class="en">From the day</span><span class="kn">ಕಾರ್ಯಕ್ರಮದ ಕ್ಷಣಗಳು</span></h5>
+          <!-- Photos in order of the day. Click opens the larger photo. Files are in web/annual2026/ -->
+          <div class="story">
+            <a href="web/annual2026/dsc_5043.jpg"><img src="web/annual2026/dsc_5043_s.jpg" alt="Welcome and compering" loading="lazy"><span class="cap"><span class="en">Welcome and compering</span><span class="kn">ಸ್ವಾಗತ ಮತ್ತು ನಿರೂಪಣೆ</span></span></a>
+            <a href="web/annual2026/dsc_5049.jpg"><img src="web/annual2026/dsc_5049_s.jpg" alt="The day's agenda" loading="lazy"><span class="cap"><span class="en">The day's agenda</span><span class="kn">ಕಾರ್ಯಕ್ರಮದ ವಿವರ</span></span></a>
+            <a href="web/annual2026/dsc_5053.jpg"><img src="web/annual2026/dsc_5053_s.jpg" alt="Welcoming the guests" loading="lazy"><span class="cap"><span class="en">Welcoming the guests</span><span class="kn">ಅತಿಥಿಗಳಿಗೆ ಸ್ವಾಗತ</span></span></a>
+            <a href="web/annual2026/dsc_5056.jpg"><img src="web/annual2026/dsc_5056_s.jpg" alt="Welcoming the guests" loading="lazy"><span class="cap"><span class="en">Welcoming the guests</span><span class="kn">ಅತಿಥಿಗಳಿಗೆ ಸ್ವಾಗತ</span></span></a>
+            <a href="web/annual2026/dsc_5058.jpg"><img src="web/annual2026/dsc_5058_s.jpg" alt="Welcoming the guests" loading="lazy"><span class="cap"><span class="en">Welcoming the guests</span><span class="kn">ಅತಿಥಿಗಳಿಗೆ ಸ್ವಾಗತ</span></span></a>
+            <a href="web/annual2026/dsc_5064.jpg"><img src="web/annual2026/dsc_5064_s.jpg" alt="Honouring schools for outstanding work" loading="lazy"><span class="cap"><span class="en">Honouring schools for outstanding work</span><span class="kn">ವಿಶಿಷ್ಟ ಸಾಧನೆಗೈದ ಶಾಲೆಗಳಿಗೆ ಸನ್ಮಾನ</span></span></a>
+            <a class="big" href="web/annual2026/dsc_5071.jpg"><img src="web/annual2026/dsc_5071_s.jpg" alt="Lighting the lamp" loading="lazy"><span class="cap"><span class="en">Lighting the lamp</span><span class="kn">ದೀಪ ಬೆಳಗಿಸುವ ಮೂಲಕ ಉದ್ಘಾಟನೆ</span></span></a>
+            <a href="web/annual2026/dsc_5084.jpg"><img src="web/annual2026/dsc_5084_s.jpg" alt="Students and teachers in the audience" loading="lazy"><span class="cap"><span class="en">Students and teachers in the audience</span><span class="kn">ಸಭಿಕರಾಗಿ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಶಿಕ್ಷಕರು</span></span></a>
+            <a href="web/annual2026/dsc_5090.jpg"><img src="web/annual2026/dsc_5090_s.jpg" alt="Release of the Vandse SLRM documentary" loading="lazy"><span class="cap"><span class="en">Release of the Vandse SLRM documentary</span><span class="kn">ವಂಡ್ಸೆ SLRM ಕಿರುಚಿತ್ರ ಬಿಡುಗಡೆ</span></span></a>
+            <a href="web/annual2026/dsc_5095.jpg"><img src="web/annual2026/dsc_5095_s.jpg" alt="Conversation with students" loading="lazy"><span class="cap"><span class="en">Conversation with students</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ಸಂವಾದ</span></span></a>
+            <a href="web/annual2026/dsc_5117.jpg"><img src="web/annual2026/dsc_5117_s.jpg" alt="Prize for an essay contest winner" loading="lazy"><span class="cap"><span class="en">Prize for an essay contest winner</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ವಿಜೇತರಿಗೆ ಬಹುಮಾನ</span></span></a>
+            <a href="web/annual2026/dsc_5129.jpg"><img src="web/annual2026/dsc_5129_s.jpg" alt="Honouring the head teachers" loading="lazy"><span class="cap"><span class="en">Honouring the head teachers</span><span class="kn">ಮುಖ್ಯ ಶಿಕ್ಷಕರಿಗೆ ಸನ್ಮಾನ</span></span></a>
+            <a href="web/annual2026/dsc_5137.jpg"><img src="web/annual2026/dsc_5137_s.jpg" alt="Honouring the head teachers" loading="lazy"><span class="cap"><span class="en">Honouring the head teachers</span><span class="kn">ಮುಖ್ಯ ಶಿಕ್ಷಕರಿಗೆ ಸನ್ಮಾನ</span></span></a>
           </div>
         </div>
       </div>

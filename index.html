@@ -86,7 +86,9 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;background:var(--green);overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity 1.6s ease}
+.slides img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(9,34,26,.58)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:72px;color:#fff}
 .hero .tag{font-size:14px;letter-spacing:.14em;font-weight:600;color:var(--sand);margin-bottom:16px}
@@ -97,6 +99,7 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 /* ===== NUMBERS ===== */
 .stats{background:var(--green);color:#fff}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
+.stats .y{display:inline-block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em;color:#9FC2B3;border:1px solid #3D6A5B;border-radius:999px;padding:2px 9px;margin-bottom:10px}
 .stats b{font-family:var(--head);font-size:44px;color:var(--sand);display:block;line-height:1.1}
 .stats span{font-size:15px;color:#CFE0D6}
 
@@ -140,6 +143,7 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .item p{font-size:15px;color:var(--muted)}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--green);font-size:12px;font-weight:600}
 .ongoing{border:1.5px solid var(--green)}
+.pill.soon{background:#FBE9DF;color:#8A3A22}
 .more{display:inline-block;padding:10px 0;font-weight:600;font-size:15px}
 @media (max-width:640px){header{position:static}.gallery{grid-template-columns:repeat(2,1fr)}.year .when{flex-basis:100%}}
 
@@ -148,6 +152,8 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .prize{background:#fff;border-radius:12px;padding:18px;border-top:4px solid var(--orange)}
 .prize.p1{border-top-color:#C9962B}.prize.p2{border-top-color:#8E9AA0}.prize.p3{border-top-color:#B4472F}
+.prize .amt{font-family:var(--head);font-size:26px;font-weight:700;color:var(--green);margin-top:4px}
+.prize .amt small{font-size:13px;font-weight:500;color:var(--muted)}
 .prize ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
 .prize li b{display:block;font-family:var(--head);color:var(--green);font-size:17px}
 .prize li span{font-size:14px;color:var(--muted)}
@@ -188,6 +194,9 @@ footer{padding:72px 0 40px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
 footer .t{font-size:13px;letter-spacing:.12em;font-weight:600;color:var(--accent);margin-bottom:8px}
 footer a{display:block;font-size:15px;margin-bottom:4px;overflow-wrap:anywhere}
+footer a.soc{margin-bottom:12px;text-decoration:none}
+footer a.soc .k{display:block;font-size:12px;font-weight:600;color:#4A5A53;letter-spacing:.04em}
+footer a.soc:hover{text-decoration:underline}
 footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#4A5A53}
 </style>
 </head>
@@ -216,7 +225,17 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <img src="web/event1.jpg" alt=""><!-- Top photo: any wide photo, about 1600px wide -->
+  <!-- Top photos: they change every 10 seconds. Add or remove <img> lines (about 1600px wide, in web/) -->
+  <div class="slides" aria-hidden="true">
+    <img src="web/event1.jpg" alt="" class="on">
+    <img src="web/event2.jpg" alt="" loading="lazy">
+    <img src="web/event3.jpg" alt="" loading="lazy">
+    <img src="web/event5.jpg" alt="" loading="lazy">
+    <img src="web/event6.jpg" alt="" loading="lazy">
+    <img src="web/event7.jpg" alt="" loading="lazy">
+    <img src="web/event8.jpg" alt="" loading="lazy">
+    <img src="web/event4.jpg" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <p class="tag"><span class="en">STEM · ENVIRONMENT · COASTAL KARNATAKA</span><span class="kn">ವಿಜ್ಞಾನ · ಪರಿಸರ · ಕರಾವಳಿ ಕರ್ನಾಟಕ</span></p>
     <h1><span class="en">Science and nature, nurtured from Kodlady.</span><span class="kn">ಕೊಡ್ಲಾಡಿಯಿಂದ ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಕಾಳಜಿ.</span></h1>
@@ -231,10 +250,10 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <!-- ===== NUMBERS (update every year) ===== -->
 <section class="stats" aria-label="At a glance">
   <div class="wrap">
-    <div><b>2</b><span class="en">Sushan Trust Awards conferred</span><span class="kn">ನೀಡಿದ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
-    <div><b>105</b><span class="en">Student essays submitted, 2026</span><span class="kn">ಸಲ್ಲಿಕೆಯಾದ ವಿದ್ಯಾರ್ಥಿ ಪ್ರಬಂಧಗಳು, 2026</span></div>
-    <div><b>350+</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
-    <div><b>1</b><span class="en">Documentary produced: Vandse SLRM</span><span class="kn">ನಿರ್ಮಿಸಿದ ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></div>
+    <div><i class="y">2025</i><b>2</b><span class="en">Sushan Trust Awards conferred</span><span class="kn">ನೀಡಿದ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
+    <div><i class="y">2026</i><b>105</b><span class="en">Student essays submitted</span><span class="kn">ಸಲ್ಲಿಕೆಯಾದ ವಿದ್ಯಾರ್ಥಿ ಪ್ರಬಂಧಗಳು</span></div>
+    <div><i class="y">2026</i><b>350+</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
+    <div><i class="y">2026</i><b>1</b><span class="en">Documentary produced: Vandse SLRM</span><span class="kn">ನಿರ್ಮಿಸಿದ ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></div>
   </div>
 </section>
 
@@ -284,12 +303,22 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 
     <!-- ----- 2027 (current year: class "now" makes the year orange) ----- -->
     <article class="year now">
-      <div class="when"><b>2027</b><span class="en">Current programmes</span><span class="kn">ಪ್ರಸ್ತುತ ಕಾರ್ಯಕ್ರಮಗಳು</span></div>
+      <div class="when"><b>2027</b><span class="en">Now &amp; next</span><span class="kn">ಈಗ ಮತ್ತು ಮುಂದೆ</span></div>
       <div class="body grid">
         <div class="card ongoing">
           <span class="pill"><span class="en">IN PROGRESS</span><span class="kn">ಪ್ರಗತಿಯಲ್ಲಿದೆ</span></span>
           <h3><span class="en">Plastic-Free Udupi District</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್ ಮುಕ್ತ ಉಡುಪಿ ಜಿಲ್ಲೆ</span></h3>
-          <p><span class="en">Our interns studied plastic use in the district and the ideas in the students' essays. In 2027 this grows into two programmes: <strong>Hasiru Hejje</strong>, awareness campaigns run by students in their own schools, and <strong>Kasadinda Rasa</strong>, which connects gram panchayats with proven waste-management models like Vandse.</span><span class="kn">ನಮ್ಮ ಇಂಟರ್ನ್‌ಗಳು ಜಿಲ್ಲೆಯ ಪ್ಲಾಸ್ಟಿಕ್ ಬಳಕೆ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳ ಪ್ರಬಂಧಗಳಲ್ಲಿನ ಆಲೋಚನೆಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದರು. 2027ರಲ್ಲಿ ಇದು ಎರಡು ಕಾರ್ಯಕ್ರಮಗಳಾಗಿ ಬೆಳೆಯುತ್ತದೆ: ವಿದ್ಯಾರ್ಥಿಗಳೇ ತಮ್ಮ ಶಾಲೆಗಳಲ್ಲಿ ನಡೆಸುವ ಜಾಗೃತಿ ಅಭಿಯಾನ <strong>ಹಸಿರು ಹೆಜ್ಜೆ</strong>, ಮತ್ತು ವಂಡ್ಸೆಯಂತಹ ಯಶಸ್ವಿ ಕಸ ನಿರ್ವಹಣಾ ಮಾದರಿಗಳನ್ನು ಗ್ರಾಮ ಪಂಚಾಯತ್‌ಗಳೊಂದಿಗೆ ಜೋಡಿಸುವ <strong>ಕಸದಿಂದ ರಸ</strong>.</span></p>
+          <p><span class="en">Our interns are studying plastic use in the district and the ideas in the students&#39; essays. Their findings will shape our next programmes.</span><span class="kn">ನಮ್ಮ ಇಂಟರ್ನ್‌ಗಳು ಜಿಲ್ಲೆಯ ಪ್ಲಾಸ್ಟಿಕ್ ಬಳಕೆ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳ ಪ್ರಬಂಧಗಳಲ್ಲಿನ ಆಲೋಚನೆಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡುತ್ತಿದ್ದಾರೆ. ಅವರ ಅಧ್ಯಯನವೇ ನಮ್ಮ ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ದಿಕ್ಕು.</span></p>
+        </div>
+        <div class="card">
+          <span class="pill soon"><span class="en">UPCOMING</span><span class="kn">ಶೀಘ್ರದಲ್ಲಿ</span></span>
+          <h3><span class="en">Hasiru Hejje</span><span class="kn">ಹಸಿರು ಹೆಜ್ಜೆ</span></h3>
+          <p><span class="en">Awareness campaigns that students run in their own schools, with friendly competition between schools in the same zone.</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳೇ ತಮ್ಮ ಶಾಲೆಗಳಲ್ಲಿ ನಡೆಸುವ ಜಾಗೃತಿ ಅಭಿಯಾನ; ಒಂದೇ ವಲಯದ ಶಾಲೆಗಳ ನಡುವೆ ಸ್ನೇಹಪರ ಸ್ಪರ್ಧೆಯೊಂದಿಗೆ.</span></p>
+        </div>
+        <div class="card">
+          <span class="pill soon"><span class="en">UPCOMING</span><span class="kn">ಶೀಘ್ರದಲ್ಲಿ</span></span>
+          <h3><span class="en">Kasadinda Rasa</span><span class="kn">ಕಸದಿಂದ ರಸ</span></h3>
+          <p><span class="en">Connecting gram panchayats and towns with proven waste-management models like Vandse SLRM — with materials, contacts and guidance.</span><span class="kn">ವಂಡ್ಸೆ SLRM ನಂತಹ ಯಶಸ್ವಿ ಕಸ ನಿರ್ವಹಣಾ ಮಾದರಿಗಳನ್ನು ಗ್ರಾಮ ಪಂಚಾಯತ್‌ಗಳು ಮತ್ತು ಪಟ್ಟಣಗಳೊಂದಿಗೆ ಜೋಡಿಸುವುದು — ಸಾಮಗ್ರಿ, ಸಂಪರ್ಕ ಮತ್ತು ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ.</span></p>
         </div>
       </div>
     </article>
@@ -318,7 +347,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
         <div class="item">
           <img class="media" src="https://img.youtube.com/vi/iurcSeAAks8/hqdefault.jpg" alt="Still from the Vandse SLRM documentary" loading="lazy">
           <h4><span class="en">Documentary: Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></h4>
-          <p><span class="en">A short film on the national-award-winning Solid and Liquid Resource Management (SLRM) unit of Vandse Gram Panchayat — how a village turned its waste into a resource. Released at our Annual Programme by Udayakumar Shetty, former President, Vandse Gram Panchayat.</span><span class="kn">ರಾಷ್ಟ್ರೀಯ ಪ್ರಶಸ್ತಿ ಪುರಸ್ಕೃತ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಘನ ಮತ್ತು ದ್ರವ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣಾ (SLRM) ಘಟಕದ ಕುರಿತ ಕಿರುಚಿತ್ರ — ಒಂದು ಹಳ್ಳಿ ಕಸವನ್ನು ಸಂಪನ್ಮೂಲವಾಗಿ ಬದಲಿಸಿದ ಕಥೆ. ವಾರ್ಷಿಕ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಬಿಡುಗಡೆ ಮಾಡಿದರು.</span></p>
+          <p><span class="en">A short film on the national-award-winning Solid and Liquid Resource Management (SLRM) unit of Vandse Gram Panchayat — how a village turned its waste into a resource. Produced by Sushan Trust, which also serves as SLRM Vandse&#39;s digital partner — spreading their story so that other gram panchayats and towns can follow. Released at our Annual Programme by Udayakumar Shetty, former President, Vandse Gram Panchayat.</span><span class="kn">ರಾಷ್ಟ್ರೀಯ ಪ್ರಶಸ್ತಿ ಪುರಸ್ಕೃತ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಘನ ಮತ್ತು ದ್ರವ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣಾ (SLRM) ಘಟಕದ ಕುರಿತ ಕಿರುಚಿತ್ರ — ಒಂದು ಹಳ್ಳಿ ಕಸವನ್ನು ಸಂಪನ್ಮೂಲವಾಗಿ ಬದಲಿಸಿದ ಕಥೆ. ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ನಿರ್ಮಿಸಿದ ಈ ಚಿತ್ರದ ಜೊತೆಗೆ, ಟ್ರಸ್ಟ್ SLRM ವಂಡ್ಸೆಯ ಡಿಜಿಟಲ್ ಪಾಲುದಾರನಾಗಿ ಅವರ ಯಶೋಗಾಥೆಯನ್ನು ಇತರ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ಗಳು ಮತ್ತು ಪಟ್ಟಣಗಳಿಗೆ ತಲುಪಿಸುತ್ತಿದೆ. ವಾರ್ಷಿಕ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಬಿಡುಗಡೆ ಮಾಡಿದರು.</span></p>
           <a class="more" href="https://www.youtube.com/watch?v=iurcSeAAks8"><span class="en">Watch on YouTube →</span><span class="kn">YouTube ನಲ್ಲಿ ನೋಡಿ →</span></a>
         </div>
         </div>
@@ -326,10 +355,11 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
         <!-- Winners -->
         <div class="panel" id="winners">
           <h4><span class="en">Essay contest winners</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು</span></h4>
+          <p class="meta"><span class="en">Every winner received prize money along with a set of science books, including the works of Richard Feynman.</span><span class="kn">ಪ್ರತಿಯೊಬ್ಬ ವಿಜೇತರಿಗೂ ನಗದು ಬಹುಮಾನದ ಜೊತೆಗೆ ರಿಚರ್ಡ್ ಫೈನ್‌ಮನ್ ಅವರ ಕೃತಿಗಳೂ ಸೇರಿದಂತೆ ವಿಜ್ಞಾನ ಪುಸ್ತಕಗಳನ್ನು ನೀಡಲಾಯಿತು.</span></p>
           <div class="prizes">
-          <div class="prize p1"><div class="what"><span class="en">First prize</span><span class="kn">ಪ್ರಥಮ ಬಹುಮಾನ</span></div><ul><li><b>Samridh S</b><span>Vidyodaya PU College, Udupi</span></li></ul></div>
-          <div class="prize p2"><div class="what"><span class="en">Second prize</span><span class="kn">ದ್ವಿತೀಯ ಬಹುಮಾನ</span></div><ul><li><b>Sampreethi</b><span>St Mary's High School, Udupi</span></li><li><b>Anagha S R</b><span>Government High School, Siddapura</span></li></ul></div>
-          <div class="prize p3"><div class="what"><span class="en">Third prize</span><span class="kn">ತೃತೀಯ ಬಹುಮಾನ</span></div><ul><li><b>Tejasvi Kamath</b><span>Dr N.S.A.M. High School, Nitte</span></li><li><b>Shravya Kodi</b><span>Venkataramana, Kundapura</span></li><li><b>Anagha M Bhandari</b><span>Jnanasudha, Manipal</span></li></ul></div>
+          <div class="prize p1"><div class="what"><span class="en">First prize</span><span class="kn">ಪ್ರಥಮ ಬಹುಮಾನ</span></div><div class="amt">₹20,000</div><ul><li><b>Samridh S</b><span>Vidyodaya PU College, Udupi</span></li></ul></div>
+          <div class="prize p2"><div class="what"><span class="en">Second prize</span><span class="kn">ದ್ವಿತೀಯ ಬಹುಮಾನ</span></div><div class="amt">₹10,000 <small><span class="en">each</span><span class="kn">ತಲಾ</span></small></div><ul><li><b>Sampreethi</b><span>St Mary's High School, Udupi</span></li><li><b>Anagha S R</b><span>Government High School, Siddapura</span></li></ul></div>
+          <div class="prize p3"><div class="what"><span class="en">Third prize</span><span class="kn">ತೃತೀಯ ಬಹುಮಾನ</span></div><div class="amt">₹5,000 <small><span class="en">each</span><span class="kn">ತಲಾ</span></small></div><ul><li><b>Tejasvi Kamath</b><span>Dr N.S.A.M. High School, Nitte</span></li><li><b>Shravya Kodi</b><span>Venkataramana, Kundapura</span></li><li><b>Anagha M Bhandari</b><span>Jnanasudha, Manipal</span></li></ul></div>
           </div>
         </div>
 
@@ -342,7 +372,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
             <div><b><span class="en">Prize distribution</span><span class="kn">ಬಹುಮಾನ ವಿತರಣೆ</span></b><span><span class="en">Essay contest winners awarded by Susheela Shetty and Anand Shetty, Kodlady</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ವಿಜೇತರಿಗೆ ಸುಶೀಲಾ ಶೆಟ್ಟಿ ಮತ್ತು ಆನಂದ ಶೆಟ್ಟಿ, ಕೊಡ್ಲಾಡಿ ಅವರಿಂದ ಬಹುಮಾನ</span></span></div>
             <div><b><span class="en">Students in conversation</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ಮಾತುಕತೆ</span></b><span><span class="en">Environment and science conversation with students, led by Uday Gaonkar, editor, <i>Teacher</i> magazine</span><span class="kn">ಪರಿಸರ–ವಿಜ್ಞಾನ ಮಾತುಕತೆ: ಸಂವಾದಕರು ಉದಯ ಗಾಂವಕಾರ, ಸಂಪಾದಕರು, ‘ಟೀಚರ್’ ಶೈಕ್ಷಣಿಕ ಪತ್ರಿಕೆ</span></span></div>
             <div><b><span class="en">Film release</span><span class="kn">ಕಿರುಚಿತ್ರ ಬಿಡುಗಡೆ</span></b><span><span class="en">Vandse SLRM documentary, released by Udayakumar Shetty</span><span class="kn">ವಂಡ್ಸೆ SLRM ಕಿರುಚಿತ್ರ — ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಅವರಿಂದ ಬಿಡುಗಡೆ</span></span></div>
-            <div><b><span class="en">Panel on climate change</span><span class="kn">ಜಾಗತಿಕ ಹವಾಮಾನ ವೈಪರೀತ್ಯ: ವಿಚಾರ ಗೋಷ್ಠಿ</span></b><span><span class="en">Nagaraj Koove, environmental thinker and writer; Dr Varadesh Hiregange, former Director, Manipal Institute of Communication, Gandhian Studies Centre, Udupi</span><span class="kn">ನಾಗರಾಜ ಕೂವೆ, ಪರಿಸರ ಚಿಂತಕರು ಮತ್ತು ಲೇಖಕರು; ಡಾ. ವರದೇಶ ಹಿರೇಗಂಗೆ, ಪೂರ್ವ ನಿರ್ದೇಶಕರು, ಮಣಿಪಾಲ ಸಂವಹನ ಸಂಸ್ಥೆ, ಗಾಂಧಿ ಅಧ್ಯಯನ ಕೇಂದ್ರ, ಉಡುಪಿ</span></span></div>
+            <div><b><span class="en">Panel on climate change</span><span class="kn">ಜಾಗತಿಕ ಹವಾಮಾನ ವೈಪರೀತ್ಯ: ವಿಚಾರ ಗೋಷ್ಠಿ</span></b><span><span class="en">Nagaraj Koove, environmental thinker and writer; Dr Varadesh Hiregange, former Director, Manipal Institute of Communication, Gandhian Studies Centre, Udupi. Anchored by Arun Shetty, Kodlady</span><span class="kn">ನಾಗರಾಜ ಕೂವೆ, ಪರಿಸರ ಚಿಂತಕರು ಮತ್ತು ಲೇಖಕರು; ಡಾ. ವರದೇಶ ಹಿರೇಗಂಗೆ, ಪೂರ್ವ ನಿರ್ದೇಶಕರು, ಮಣಿಪಾಲ ಸಂವಹನ ಸಂಸ್ಥೆ, ಗಾಂಧಿ ಅಧ್ಯಯನ ಕೇಂದ್ರ, ಉಡುಪಿ. ಸಮನ್ವಯ: ಅರುಣ್ ಶೆಟ್ಟಿ, ಕೊಡ್ಲಾಡಿ</span></span></div>
             <div><b><span class="en">Schools honoured</span><span class="kn">ಶಾಲೆಗಳಿಗೆ ಸನ್ಮಾನ</span></b><span><span class="en">Head teachers of Government Higher Primary School, Nallur (Karkala) and Government Higher Primary School, Kakkunje (Brahmavara), for outstanding environmental work</span><span class="kn">ಪರಿಸರ ಸಂರಕ್ಷಣೆಯಲ್ಲಿ ವಿಶಿಷ್ಟ ಸಾಧನೆಗಾಗಿ ಕಾರ್ಕಳದ ನಲ್ಲೂರು ಹಾಗೂ ಬ್ರಹ್ಮಾವರದ ಕಕ್ಕುಂಜೆ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆಗಳ ಮುಖ್ಯ ಶಿಕ್ಷಕರಿಗೆ ಸನ್ಮಾನ</span></span></div>
           </div>
         </div>
@@ -462,9 +492,9 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
       </div>
       <div>
         <div class="t"><span class="en">FOLLOW &amp; CALL</span><span class="kn">ಸಂಪರ್ಕ</span></div>
-        <a href="https://www.instagram.com/sushantrust_kodlady/">Instagram @sushantrust_kodlady</a>
-        <a href="https://www.youtube.com/@SushanTrustkodlady">YouTube @SushanTrustkodlady</a>
-        <a href="tel:+919740551229">+91 97405 51229</a>
+        <a class="soc" href="https://www.instagram.com/sushantrust_kodlady/"><span class="k">Instagram</span>@sushantrust_kodlady</a>
+        <a class="soc" href="https://www.youtube.com/@SushanTrustkodlady"><span class="k">YouTube</span>@SushanTrustkodlady</a>
+        <a class="soc" href="tel:+919740551229"><span class="k">Phone</span>+91 97405 51229</a>
       </div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Sushan Trust, Kodlady</p>
@@ -479,6 +509,13 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
   try{if(localStorage.getItem('stk-lang')==='kn')set(true)}catch(e){}
   btn.addEventListener('click',function(){set(!root.classList.contains('kn'))});
   document.getElementById('yr').textContent=new Date().getFullYear();
+  // Top photo slideshow: next photo every 10 seconds (stays still if the visitor prefers less motion)
+  var imgs=document.querySelectorAll('.slides img'), n=0, timer=null;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function go(){ if(timer||imgs.length<2||still.matches) return; timer=setInterval(function(){imgs[n].classList.remove('on');n=(n+1)%imgs.length;imgs[n].classList.add('on')},10000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  if(still.addEventListener) still.addEventListener('change',function(){ still.matches?stop():go(); });
+  go();
 })();
 </script>
 </body>

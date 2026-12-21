@@ -143,7 +143,24 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .more{display:inline-block;padding:10px 0;font-weight:600;font-size:15px}
 @media (max-width:640px){header{position:static}.gallery{grid-template-columns:repeat(2,1fr)}.year .when{flex-basis:100%}}
 
-/* ===== REPORTS & UPCOMING ===== */
+.panel{margin-top:40px;background:var(--paper);border-radius:var(--radius);padding:28px}
+.panel h4{font-family:var(--head);font-size:22px;color:var(--green);margin:0 0 16px}
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.prize{background:#fff;border-radius:12px;padding:18px;border-top:4px solid var(--orange)}
+.prize.p1{border-top-color:#C9962B}.prize.p2{border-top-color:#8E9AA0}.prize.p3{border-top-color:#B4472F}
+.prize ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
+.prize li b{display:block;font-family:var(--head);color:var(--green);font-size:17px}
+.prize li span{font-size:14px;color:var(--muted)}
+.meta{color:var(--muted);font-weight:500;margin:-6px 0 18px}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.agenda>div{background:#fff;border-radius:12px;padding:16px 18px}
+.agenda b{display:block;font-family:var(--head);color:var(--green);font-size:16px;margin-bottom:4px}
+.agenda span{font-size:14px;color:var(--muted)}
+.news{padding:96px 0 0}
+.news .src{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.news .card h3{font-size:19px;margin:0 0 8px}
+
+/* ===== UPCOMING ===== */
 .reports{padding:96px 0 48px}
 .report{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);margin-bottom:12px}
 .report b{font-family:var(--head);font-size:20px;color:var(--green);display:block}
@@ -186,6 +203,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
     <nav aria-label="Main">
       <a href="#about"><span class="en">Our Work</span><span class="kn">ನಮ್ಮ ಕೆಲಸ</span></a>
       <a href="#journey"><span class="en">Milestones</span><span class="kn">ಸಾಧನೆಗಳು</span></a>
+      <a href="#news"><span class="en">News</span><span class="kn">ಸುದ್ದಿ</span></a>
       <a href="#upcoming"><span class="en">What's Next</span><span class="kn">ಮುಂದಿನ ಹೆಜ್ಜೆ</span></a>
       <a href="#collaborate"><span class="en">Get Involved</span><span class="kn">ಕೈಜೋಡಿಸಿ</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="kn">ಸಂಪರ್ಕ</span></a>
@@ -279,9 +297,9 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
     <!-- ----- 2026 ----- -->
     <article class="year">
       <div class="when"><b>2026</b><span class="en">Student outreach</span><span class="kn">ವಿದ್ಯಾರ್ಥಿ ಸಂಪರ್ಕ</span></div>
-      <div class="body grid">
+      <div class="body">
+        <div class="grid">
         <div class="item">
-          <!-- Posters: English set shows in EN, Kannada set in ಕನ್ನಡ -->
           <div class="posters en">
             <a href="english1.jpg"><img src="english1.jpg" alt="Essay contest poster 1"></a>
             <a href="english2.jpg"><img src="english2.jpg" alt="Essay contest poster 2"></a>
@@ -295,13 +313,38 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
             <a href="kannada4.jpg"><img src="kannada4.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 4"></a>
           </div>
           <h4><span class="en">Udupi District Essay Contest</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲಾ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></h4>
-          <p><span class="en">Theme: environment and responsible habits. Open to schools and PU colleges across Udupi district, in English and Kannada. 105 students sent in essays. Winners, participants and evaluators were all recognised with certificates, schools doing notable environmental work received letters of appreciation, and the students' ideas now feed our plastic awareness work.</span><span class="kn">ವಿಷಯ: ಪರಿಸರ ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತ ಅಭ್ಯಾಸಗಳು. ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳಿಗೆ, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ. 105 ವಿದ್ಯಾರ್ಥಿಗಳು ಪ್ರಬಂಧ ಕಳುಹಿಸಿದರು. ವಿಜೇತರು, ಭಾಗವಹಿಸಿದವರು ಮತ್ತು ಮೌಲ್ಯಮಾಪಕರಿಗೆ ಪ್ರಮಾಣಪತ್ರ ನೀಡಲಾಯಿತು. ಪರಿಸರದ ಬಗ್ಗೆ ಉತ್ತಮ ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಶಾಲೆಗಳಿಗೆ ಮೆಚ್ಚುಗೆ ಪತ್ರ ನೀಡಲಾಯಿತು. ವಿದ್ಯಾರ್ಥಿಗಳ ಆಲೋಚನೆಗಳೇ ಈಗ ನಮ್ಮ ಪ್ಲಾಸ್ಟಿಕ್ ಜಾಗೃತಿ ಕೆಲಸಕ್ಕೆ ಆಧಾರ.</span></p>
+          <p><span class="en">High school and PU college students across Udupi district were invited to find creative, practical local solutions to the serious problems caused by plastic. Each essay had to be about the student&#39;s own village, written in Kannada or English, 3,000–4,000 words, alone or in pairs — and without AI tools. 105 students sent in essays, and their ideas now feed our plastic awareness work.</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್‌ನಿಂದ ಉಂಟಾಗುವ ಗಂಭೀರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಥಳೀಯವಾಗಿ ಸೃಜನಶೀಲ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಪರಿಹಾರ ಹುಡುಕಲು ಜಿಲ್ಲೆಯ ಪ್ರೌಢಶಾಲಾ ಮತ್ತು ಪಿಯು ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಯಿತು. ಪ್ರಬಂಧ ವಿದ್ಯಾರ್ಥಿಯ ಸ್ವಂತ ಗ್ರಾಮದ ವಿಷಯವಾಗಿರಬೇಕು; ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ, 3,000–4,000 ಪದಗಳಲ್ಲಿ, ಒಬ್ಬರು ಅಥವಾ ಇಬ್ಬರು ಸೇರಿ, ಎಐ ಸಾಧನಗಳಿಲ್ಲದೆ ಬರೆಯಬೇಕು. 105 ವಿದ್ಯಾರ್ಥಿಗಳು ಪ್ರಬಂಧ ಕಳುಹಿಸಿದರು; ಅವರ ಆಲೋಚನೆಗಳೇ ಈಗ ನಮ್ಮ ಪ್ಲಾಸ್ಟಿಕ್ ಜಾಗೃತಿ ಕೆಲಸಕ್ಕೆ ಆಧಾರ.</span></p>
         </div>
         <div class="item">
-          <img class="media" src="https://img.youtube.com/vi/iurcSeAAks8/hqdefault.jpg" alt="Still from the Vandse SLRM documentary" loading="lazy"><!-- YouTube thumbnail; swap for your own still if you like -->
+          <img class="media" src="https://img.youtube.com/vi/iurcSeAAks8/hqdefault.jpg" alt="Still from the Vandse SLRM documentary" loading="lazy">
           <h4><span class="en">Documentary: Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></h4>
-          <p><span class="en">How Vandse Gram Panchayat's solid and liquid resource management model works.</span><span class="kn">ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಘನ ಮತ್ತು ದ್ರವ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆ ಮಾದರಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</span></p>
+          <p><span class="en">A short film on the national-award-winning Solid and Liquid Resource Management (SLRM) unit of Vandse Gram Panchayat — how a village turned its waste into a resource. Released at our Annual Programme by Udayakumar Shetty, former President, Vandse Gram Panchayat.</span><span class="kn">ರಾಷ್ಟ್ರೀಯ ಪ್ರಶಸ್ತಿ ಪುರಸ್ಕೃತ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಘನ ಮತ್ತು ದ್ರವ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣಾ (SLRM) ಘಟಕದ ಕುರಿತ ಕಿರುಚಿತ್ರ — ಒಂದು ಹಳ್ಳಿ ಕಸವನ್ನು ಸಂಪನ್ಮೂಲವಾಗಿ ಬದಲಿಸಿದ ಕಥೆ. ವಾರ್ಷಿಕ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ವಂಡ್ಸೆ ಗ್ರಾಮ ಪಂಚಾಯತ್‌ನ ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಬಿಡುಗಡೆ ಮಾಡಿದರು.</span></p>
           <a class="more" href="https://www.youtube.com/watch?v=iurcSeAAks8"><span class="en">Watch on YouTube →</span><span class="kn">YouTube ನಲ್ಲಿ ನೋಡಿ →</span></a>
+        </div>
+        </div>
+
+        <!-- Winners -->
+        <div class="panel" id="winners">
+          <h4><span class="en">Essay contest winners</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು</span></h4>
+          <div class="prizes">
+          <div class="prize p1"><div class="what"><span class="en">First prize</span><span class="kn">ಪ್ರಥಮ ಬಹುಮಾನ</span></div><ul><li><b>Samridh S</b><span>Vidyodaya PU College, Udupi</span></li></ul></div>
+          <div class="prize p2"><div class="what"><span class="en">Second prize</span><span class="kn">ದ್ವಿತೀಯ ಬಹುಮಾನ</span></div><ul><li><b>Sampreethi</b><span>St Mary's High School, Udupi</span></li><li><b>Anagha S R</b><span>Government High School, Siddapura</span></li></ul></div>
+          <div class="prize p3"><div class="what"><span class="en">Third prize</span><span class="kn">ತೃತೀಯ ಬಹುಮಾನ</span></div><ul><li><b>Tejasvi Kamath</b><span>Dr N.S.A.M. High School, Nitte</span></li><li><b>Shravya Kodi</b><span>Venkataramana, Kundapura</span></li><li><b>Anagha M Bhandari</b><span>Jnanasudha, Manipal</span></li></ul></div>
+          </div>
+        </div>
+
+        <!-- Annual programme -->
+        <div class="panel" id="annual-2026">
+          <h4><span class="en">Annual Programme 2026</span><span class="kn">ವಾರ್ಷಿಕ ಕಾರ್ಯಕ್ರಮ 2026</span></h4>
+          <p class="meta"><span class="en">Saturday, 30 May 2026 · Yakshagana Kalaranga IYC Hall, Udupi</span><span class="kn">ಶನಿವಾರ, 30 ಮೇ 2026 · ಯಕ್ಷಗಾನ ಕಲಾರಂಗ ಐವೈಸಿ ಸಭಾಂಗಣ, ಉಡುಪಿ</span></p>
+          <div class="agenda">
+            <div><b><span class="en">Inauguration</span><span class="kn">ಉದ್ಘಾಟನೆ</span></b><span><span class="en">Dr Ashok Kamath, Principal, DIET Udupi</span><span class="kn">ಡಾ. ಅಶೋಕ ಕಾಮತ್, ಪ್ರಾಂಶುಪಾಲರು, ಡಯಟ್ ಉಡುಪಿ</span></span></div>
+            <div><b><span class="en">Prize distribution</span><span class="kn">ಬಹುಮಾನ ವಿತರಣೆ</span></b><span><span class="en">Essay contest winners awarded by Susheela Shetty and Anand Shetty, Kodlady</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ವಿಜೇತರಿಗೆ ಸುಶೀಲಾ ಶೆಟ್ಟಿ ಮತ್ತು ಆನಂದ ಶೆಟ್ಟಿ, ಕೊಡ್ಲಾಡಿ ಅವರಿಂದ ಬಹುಮಾನ</span></span></div>
+            <div><b><span class="en">Students in conversation</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ಮಾತುಕತೆ</span></b><span><span class="en">Environment and science conversation with students, led by Uday Gaonkar, editor, <i>Teacher</i> magazine</span><span class="kn">ಪರಿಸರ–ವಿಜ್ಞಾನ ಮಾತುಕತೆ: ಸಂವಾದಕರು ಉದಯ ಗಾಂವಕಾರ, ಸಂಪಾದಕರು, ‘ಟೀಚರ್’ ಶೈಕ್ಷಣಿಕ ಪತ್ರಿಕೆ</span></span></div>
+            <div><b><span class="en">Film release</span><span class="kn">ಕಿರುಚಿತ್ರ ಬಿಡುಗಡೆ</span></b><span><span class="en">Vandse SLRM documentary, released by Udayakumar Shetty</span><span class="kn">ವಂಡ್ಸೆ SLRM ಕಿರುಚಿತ್ರ — ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಅವರಿಂದ ಬಿಡುಗಡೆ</span></span></div>
+            <div><b><span class="en">Panel on climate change</span><span class="kn">ಜಾಗತಿಕ ಹವಾಮಾನ ವೈಪರೀತ್ಯ: ವಿಚಾರ ಗೋಷ್ಠಿ</span></b><span><span class="en">Nagaraj Koove, environmental thinker and writer; Dr Varadesh Hiregange, former Director, Manipal Institute of Communication, Gandhian Studies Centre, Udupi</span><span class="kn">ನಾಗರಾಜ ಕೂವೆ, ಪರಿಸರ ಚಿಂತಕರು ಮತ್ತು ಲೇಖಕರು; ಡಾ. ವರದೇಶ ಹಿರೇಗಂಗೆ, ಪೂರ್ವ ನಿರ್ದೇಶಕರು, ಮಣಿಪಾಲ ಸಂವಹನ ಸಂಸ್ಥೆ, ಗಾಂಧಿ ಅಧ್ಯಯನ ಕೇಂದ್ರ, ಉಡುಪಿ</span></span></div>
+            <div><b><span class="en">Schools honoured</span><span class="kn">ಶಾಲೆಗಳಿಗೆ ಸನ್ಮಾನ</span></b><span><span class="en">Head teachers of Government Higher Primary School, Nallur (Karkala) and Government Higher Primary School, Kakkunje (Brahmavara), for outstanding environmental work</span><span class="kn">ಪರಿಸರ ಸಂರಕ್ಷಣೆಯಲ್ಲಿ ವಿಶಿಷ್ಟ ಸಾಧನೆಗಾಗಿ ಕಾರ್ಕಳದ ನಲ್ಲೂರು ಹಾಗೂ ಬ್ರಹ್ಮಾವರದ ಕಕ್ಕುಂಜೆ ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆಗಳ ಮುಖ್ಯ ಶಿಕ್ಷಕರಿಗೆ ಸನ್ಮಾನ</span></span></div>
+          </div>
         </div>
       </div>
     </article>
@@ -311,7 +354,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
       <div class="when"><b>2025</b><span class="en">Foundation</span><span class="kn">ಸ್ಥಾಪನೆ</span></div>
       <div class="body">
         <h3><span class="en">Launch of the Trust and the first Sushan Trust Awards</span><span class="kn">ಟ್ರಸ್ಟ್ ಉದ್ಘಾಟನೆ ಮತ್ತು ಮೊದಲ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></h3>
-        <p class="intro"><span class="en">Sushan Trust was launched on 25 January 2025 at Opera Park, Uva Meridian, Koteshwara, on the auspicious occasion of the 50th wedding anniversary of Anand Shetty and Susheela Shetty, Kodlady. Sanjay Gubbi and Dr Atul Kumar Shetty joined Anand and Susheela Shetty as guests of honour, alongside family, well-wishers and the local community. Good ideas and bright students are everywhere in our villages, but the chance to learn, question and act is not — the trust was started to close that gap. The evening opened with the lighting of the lamp and marked the first Sushan Trust Awards.</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ 2025ರ ಜನವರಿ 25ರಂದು ಕೋಟೇಶ್ವರದ ಉವಾ ಮೆರಿಡಿಯನ್‌ನ ಒಪೇರಾ ಪಾರ್ಕ್‌ನಲ್ಲಿ ಉದ್ಘಾಟನೆಗೊಂಡಿತು. ಕೊಡ್ಲಾಡಿಯ ಆನಂದ ಶೆಟ್ಟಿ ಮತ್ತು ಸುಶೀಲಾ ಶೆಟ್ಟಿ ದಂಪತಿಯ 50ನೇ ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ ಈ ಕಾರ್ಯಕ್ರಮ ನಡೆಯಿತು. ಸಂಜಯ್ ಗುಬ್ಬಿ, ಡಾ. ಅತುಲ್ ಕುಮಾರ್ ಶೆಟ್ಟಿ, ಆನಂದ ಶೆಟ್ಟಿ ಮತ್ತು ಸುಶೀಲಾ ಶೆಟ್ಟಿ ಅವರ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ಕುಟುಂಬ, ಹಿತೈಷಿಗಳು ಮತ್ತು ಊರಿನವರು ಒಟ್ಟಾದರು. ನಮ್ಮ ಹಳ್ಳಿಗಳಲ್ಲಿ ಒಳ್ಳೆಯ ಆಲೋಚನೆಗಳಿಗೂ ಪ್ರತಿಭಾವಂತ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೂ ಕೊರತೆಯಿಲ್ಲ, ಆದರೆ ಕಲಿಯುವ, ಪ್ರಶ್ನಿಸುವ ಮತ್ತು ಕೆಲಸಕ್ಕೆ ಇಳಿಯುವ ಅವಕಾಶ ಎಲ್ಲರಿಗೂ ಸಿಗುತ್ತಿಲ್ಲ — ಆ ಅಂತರ ತುಂಬಲು ಟ್ರಸ್ಟ್ ಹುಟ್ಟಿತು. ದೀಪ ಬೆಳಗಿಸುವುದರೊಂದಿಗೆ ಆರಂಭವಾದ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ಮೊದಲ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳನ್ನು ನೀಡಲಾಯಿತು.</span></p>
+        <p class="intro"><span class="en">Sushan Charitable Trust was launched on 25 January 2025 at Yuva Meridian Opera Park, Koteshwara, as part of the 50th wedding anniversary celebrations of Kodlady M. Anand Shetty and Susheela Shetty. The trust was inaugurated by Dr Atul Kumar Shetty (Mookambika Clinic, Chittur, Vandse), with wildlife biologist and conservationist Dr Sanjay Gubbi as chief guest, among family, well-wishers and the local community. Its purpose: to inspire scientific thinking and care for the environment. The evening also marked the first Sushan Trust Awards.</span><span class="kn">ಕೊಡ್ಲಾಡಿ ಎಂ. ಆನಂದ ಶೆಟ್ಟಿ ಮತ್ತು ಸುಶೀಲಾ ಶೆಟ್ಟಿ ಅವರ 50ನೇ ಮದುವೆ ವಾರ್ಷಿಕೋತ್ಸವದ ಭಾಗವಾಗಿ, 2025ರ ಜನವರಿ 25ರಂದು ಕೋಟೇಶ್ವರದ ಯುವ ಮೆರಿಡಿಯನ್ ಒಪೇರಾ ಪಾರ್ಕ್‌ನಲ್ಲಿ ಸುಶಾನ್ ಚಾರಿಟೇಬಲ್ ಟ್ರಸ್ಟ್ ಉದ್ಘಾಟನೆಗೊಂಡಿತು. ಡಾ. ಅತುಲ್ ಕುಮಾರ್ ಶೆಟ್ಟಿ (ಮೂಕಾಂಬಿಕಾ ಕ್ಲಿನಿಕ್, ಚಿತ್ತೂರು, ವಂಡ್ಸೆ) ಉದ್ಘಾಟಿಸಿದರು; ವನ್ಯಜೀವಿ ವಿಜ್ಞಾನಿ ಮತ್ತು ಪರಿಸರ ಸಂರಕ್ಷಕ ಡಾ. ಸಂಜಯ್ ಗುಬ್ಬಿ ಮುಖ್ಯ ಅತಿಥಿಯಾಗಿದ್ದರು. ವೈಜ್ಞಾನಿಕ ಚಿಂತನೆಗೆ ಪ್ರೇರಣೆ ಮತ್ತು ಪರಿಸರ ಕಾಳಜಿ — ಇದೇ ಟ್ರಸ್ಟ್‌ನ ಧ್ಯೇಯ. ಇದೇ ಸಂದರ್ಭದಲ್ಲಿ ಮೊದಲ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳನ್ನು ನೀಡಲಾಯಿತು.</span></p>
         <div class="grid">
           <div class="award">
             <img src="web/awardee1.jpg" alt="Shashidhar Shetty">
@@ -326,7 +369,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
             <div>
               <div class="what"><span class="en">Vignaana Preraka Award</span><span class="kn">ವಿಜ್ಞಾನ ಪ್ರೇರಕ ಪ್ರಶಸ್ತಿ</span></div>
               <div class="name"><span class="en">Kollegala Sharma</span><span class="kn">ಕೊಳ್ಳೇಗಾಲ ಶರ್ಮ</span></div>
-              <p><span class="en">4,500+ science articles, 300+ radio plays and 900+ podcasts; editor of Kutuhali — for popularising science in Kannada.</span><span class="kn">4,500ಕ್ಕೂ ಹೆಚ್ಚು ವಿಜ್ಞಾನ ಲೇಖನಗಳು, 300ಕ್ಕೂ ಹೆಚ್ಚು ರೇಡಿಯೋ ನಾಟಕಗಳು, 900ಕ್ಕೂ ಹೆಚ್ಚು ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು; 'ಕುತೂಹಲಿ' ಸಂಪಾದಕ — ಕನ್ನಡದಲ್ಲಿ ವಿಜ್ಞಾನ ಜನಪ್ರಿಯಗೊಳಿಸಿದ್ದಕ್ಕೆ.</span></p>
+              <p><span class="en">Senior science writer: 4,500+ science articles, 300+ radio plays and 900+ podcasts; editor of Kutuhali — for popularising science in Kannada.</span><span class="kn">ಹಿರಿಯ ವಿಜ್ಞಾನ ಲೇಖಕರು: 4,500ಕ್ಕೂ ಹೆಚ್ಚು ವಿಜ್ಞಾನ ಲೇಖನಗಳು, 300ಕ್ಕೂ ಹೆಚ್ಚು ರೇಡಿಯೋ ನಾಟಕಗಳು, 900ಕ್ಕೂ ಹೆಚ್ಚು ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು; 'ಕುತೂಹಲಿ' ಸಂಪಾದಕ — ಕನ್ನಡದಲ್ಲಿ ವಿಜ್ಞಾನ ಜನಪ್ರಿಯಗೊಳಿಸಿದ್ದಕ್ಕೆ.</span></p>
             </div>
           </div>
         </div>
@@ -343,6 +386,19 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- ===== IN THE NEWS ===== -->
+<section id="news" class="news">
+  <div class="wrap">
+    <p class="label"><span class="en">In the news</span><span class="kn">ಸುದ್ದಿಯಲ್ಲಿ</span></p>
+    <h2 class="h2"><span class="en">Press coverage.</span><span class="kn">ಮಾಧ್ಯಮಗಳಲ್ಲಿ.</span></h2>
+    <div class="grid">
+      <div class="card"><div class="src">Vijaya Karnataka · 1 Jun 2026</div><h3><span class="en">Annual Programme and essay prize day</span><span class="kn">ವಾರ್ಷಿಕೋತ್ಸವ ಮತ್ತು ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಬಹುಮಾನ ವಿತರಣೆ</span></h3><p><span class="en">Coverage of the 2026 Annual Programme in Udupi, where Udayakumar Shetty called a clean, beautiful environment the biggest gift we can give the next generation.</span><span class="kn">ಸ್ವಚ್ಛ–ಸುಂದರ ಪರಿಸರವನ್ನು ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಉಳಿಸುವುದೇ ದೇಶಕ್ಕೆ ದೊಡ್ಡ ಕೊಡುಗೆ ಎಂದು ಉದಯಕುಮಾರ ಶೆಟ್ಟಿ ಹೇಳಿದ ಉಡುಪಿಯ ವಾರ್ಷಿಕ ಕಾರ್ಯಕ್ರಮದ ವರದಿ.</span></p></div>
+      <div class="card"><div class="src"><span class="en">Kannada press · 2 Feb 2026</span><span class="kn">ಕನ್ನಡ ಪತ್ರಿಕೆ · 2 ಫೆಬ್ರವರಿ 2026</span></div><h3><span class="en">District essay contest announced</span><span class="kn">ಜಿಲ್ಲಾ ಮಟ್ಟದ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆಗೆ ಆಹ್ವಾನ</span></h3><p><span class="en">Call for entries from high school and PU students on local solutions to plastic pollution.</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್ ಸಮಸ್ಯೆಗೆ ಸ್ಥಳೀಯ ಪರಿಹಾರಗಳ ಕುರಿತು ಪ್ರೌಢಶಾಲೆ ಮತ್ತು ಪಿಯು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಆಹ್ವಾನ.</span></p></div>
+      <div class="card"><div class="src">Udupi Xpress · 27 Jan 2025</div><h3><span class="en">Sushan Trust, Kodlady launched</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಕೊಡ್ಲಾಡಿ ಉದ್ಘಾಟನೆ</span></h3><p><span class="en">Report on the trust&#39;s inauguration at Koteshwara and its aim of inspiring scientific thinking and environmental care.</span><span class="kn">ಕೋಟೇಶ್ವರದಲ್ಲಿ ನಡೆದ ಟ್ರಸ್ಟ್ ಉದ್ಘಾಟನೆ ಮತ್ತು ಅದರ ವೈಜ್ಞಾನಿಕ ಚಿಂತನೆ–ಪರಿಸರ ಕಾಳಜಿಯ ಧ್ಯೇಯದ ವರದಿ.</span></p></div>
+    </div>
   </div>
 </section>
 

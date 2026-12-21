@@ -105,8 +105,11 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .split{display:flex;flex-wrap:wrap;gap:48px}
 .split>.side{flex:1 1 340px}
 .split>.main{flex:2 1 540px;min-width:0}
-.card svg{width:28px;height:28px;stroke:var(--green)}
-.card h3{font-size:19px;margin:14px 0 8px}
+.num{font-family:var(--head);font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.06em;padding-bottom:10px;border-bottom:2px solid var(--mint);margin-bottom:14px}
+.card h3{font-size:20px;margin:0 0 8px}
+.principles{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:10px}
+.principles li{padding-left:22px;position:relative;font-weight:500;color:var(--green)}
+.principles li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--orange)}
 .card p{font-size:15px;color:var(--muted)}
 
 /* ===== JOURNEY ===== */
@@ -181,9 +184,10 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
       <span><b>Sushan Trust</b><small>KODLADY · UDUPI DISTRICT</small></span>
     </a>
     <nav aria-label="Main">
-      <a href="#about"><span class="en">About</span><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
-      <a href="#journey"><span class="en">Our Journey</span><span class="kn">ನಮ್ಮ ಪಯಣ</span></a>
-      <a href="#upcoming"><span class="en">Upcoming</span><span class="kn">ಮುಂದಿನ ಯೋಜನೆಗಳು</span></a>
+      <a href="#about"><span class="en">Our Work</span><span class="kn">ನಮ್ಮ ಕೆಲಸ</span></a>
+      <a href="#journey"><span class="en">Milestones</span><span class="kn">ಸಾಧನೆಗಳು</span></a>
+      <a href="#upcoming"><span class="en">What's Next</span><span class="kn">ಮುಂದಿನ ಹೆಜ್ಜೆ</span></a>
+      <a href="#collaborate"><span class="en">Get Involved</span><span class="kn">ಕೈಜೋಡಿಸಿ</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="kn">ಸಂಪರ್ಕ</span></a>
       <button class="lang" type="button" id="langBtn" aria-label="Switch language / ಭಾಷೆ ಬದಲಿಸಿ">EN | ಕನ್ನಡ</button>
     </nav>
@@ -200,8 +204,8 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
     <h1><span class="en">Science and nature, nurtured from Kodlady.</span><span class="kn">ಕೊಡ್ಲಾಡಿಯಿಂದ ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಕಾಳಜಿ.</span></h1>
     <p class="lead"><span class="en">A family-driven trust supporting STEM learning and environmental responsibility among students and institutions across Udupi district.</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲೆಯ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳಲ್ಲಿ ವಿಜ್ಞಾನ ಕಲಿಕೆ ಮತ್ತು ಪರಿಸರದ ಜವಾಬ್ದಾರಿಯನ್ನು ಬೆಳೆಸುವ ಒಂದು ಕುಟುಂಬ ಟ್ರಸ್ಟ್.</span></p>
     <div class="btns">
-      <a class="btn btn-orange" href="#journey"><span class="en">See our journey</span><span class="kn">ನಮ್ಮ ಪಯಣ ನೋಡಿ</span></a>
-      <a class="btn btn-line" href="#collaborate"><span class="en">Work with us</span><span class="kn">ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ</span></a>
+      <a class="btn btn-orange" href="#journey"><span class="en">See our milestones</span><span class="kn">ನಮ್ಮ ಸಾಧನೆಗಳನ್ನು ನೋಡಿ</span></a>
+      <a class="btn btn-line" href="#collaborate"><span class="en">Partner with us</span><span class="kn">ನಮ್ಮ ಪಾಲುದಾರರಾಗಿ</span></a>
     </div>
   </div>
 </section>
@@ -209,41 +213,46 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <!-- ===== NUMBERS (update every year) ===== -->
 <section class="stats" aria-label="At a glance">
   <div class="wrap">
-    <div><b>2</b><span class="en">Sushan Trust Awards given</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
-    <div><b>105</b><span class="en">Essays received in 2026</span><span class="kn">2026ರಲ್ಲಿ ಬಂದ ಪ್ರಬಂಧಗಳು</span></div>
+    <div><b>2</b><span class="en">Sushan Trust Awards conferred</span><span class="kn">ನೀಡಿದ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></div>
+    <div><b>105</b><span class="en">Student essays submitted, 2026</span><span class="kn">ಸಲ್ಲಿಕೆಯಾದ ವಿದ್ಯಾರ್ಥಿ ಪ್ರಬಂಧಗಳು, 2026</span></div>
     <div><b>350+</b><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></div>
-    <div><b>1</b><span class="en">Documentary — Vandse SLRM</span><span class="kn">ಸಾಕ್ಷ್ಯಚಿತ್ರ — ವಂಡ್ಸೆ SLRM</span></div>
+    <div><b>1</b><span class="en">Documentary produced: Vandse SLRM</span><span class="kn">ನಿರ್ಮಿಸಿದ ಸಾಕ್ಷ್ಯಚಿತ್ರ: ವಂಡ್ಸೆ SLRM</span></div>
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
+<!-- ===== OUR WORK ===== -->
 <section id="about" class="about">
   <div class="wrap split">
     <div class="side">
-      <p class="label"><span class="en">What we do</span><span class="kn">ನಾವೇನು ಮಾಡುತ್ತೇವೆ</span></p>
-      <h2 class="h2"><span class="en">Simple, measurable work that helps talent and ideas grow.</span><span class="kn">ಪ್ರತಿಭೆ ಮತ್ತು ಆಲೋಚನೆಗಳು ಬೆಳೆಯಲು ಸರಳ, ಅಳೆಯಬಹುದಾದ ಕೆಲಸ.</span></h2>
-      <p class="muted"><span class="en">We work with schools, colleges, educators, experts and community partners across Udupi district — through financial support, mentorship, awareness programs and recognition.</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ, ಕಾಲೇಜು, ಶಿಕ್ಷಕರು, ತಜ್ಞರು ಮತ್ತು ಸಮುದಾಯದ ಜೊತೆ ಸೇರಿ — ಆರ್ಥಿಕ ನೆರವು, ಮಾರ್ಗದರ್ಶನ, ಜಾಗೃತಿ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಗೌರವದ ಮೂಲಕ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ.</span></p>
+      <p class="label"><span class="en">Our work</span><span class="kn">ನಮ್ಮ ಕೆಲಸ</span></p>
+      <h2 class="h2"><span class="en">Opening doors to science and the environment for every student in Udupi.</span><span class="kn">ಉಡುಪಿಯ ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಗೂ ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಬಾಗಿಲು ತೆರೆಯುವುದು.</span></h2>
+      <p class="muted"><span class="en">Sushan Trust is a family-founded charitable trust based in Kodlady, Kundapur taluk. We work with schools, colleges, researchers and local governments across Udupi district in four programme areas.</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಕುಂದಾಪುರ ತಾಲ್ಲೂಕಿನ ಕೊಡ್ಲಾಡಿಯಲ್ಲಿ ಕುಟುಂಬದಿಂದ ಸ್ಥಾಪಿತವಾದ ದತ್ತಿ ಸಂಸ್ಥೆ. ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ, ಕಾಲೇಜು, ಸಂಶೋಧಕರು ಮತ್ತು ಸ್ಥಳೀಯ ಆಡಳಿತದ ಜೊತೆ ನಾಲ್ಕು ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ.</span></p>
+      <ul class="principles">
+        <li><span class="en">Small, measurable programmes</span><span class="kn">ಸಣ್ಣ, ಅಳೆಯಬಹುದಾದ ಕಾರ್ಯಕ್ರಮಗಳು</span></li>
+        <li><span class="en">Built with local partners</span><span class="kn">ಸ್ಥಳೀಯ ಪಾಲುದಾರರ ಜೊತೆ</span></li>
+        <li><span class="en">In Kannada and English</span><span class="kn">ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ</span></li>
+      </ul>
     </div>
     <div class="main grid">
       <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg>
-        <h3><span class="en">Academic &amp; Research Support</span><span class="kn">ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಂಶೋಧನಾ ನೆರವು</span></h3>
-        <p><span class="en">Financial and institutional support for STEM and environmental education and research.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ಶಿಕ್ಷಣ, ಸಂಶೋಧನೆಗೆ ಆರ್ಥಿಕ ಹಾಗೂ ಸಾಂಸ್ಥಿಕ ನೆರವು.</span></p>
+        <div class="num">01</div>
+        <h3><span class="en">Education &amp; Research</span><span class="kn">ಶಿಕ್ಷಣ ಮತ್ತು ಸಂಶೋಧನೆ</span></h3>
+        <p><span class="en">Funding and institutional support for science and environmental learning and research.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ಕಲಿಕೆ ಹಾಗೂ ಸಂಶೋಧನೆಗೆ ಆರ್ಥಿಕ ಮತ್ತು ಸಾಂಸ್ಥಿಕ ನೆರವು.</span></p>
       </div>
       <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3z"/></svg>
-        <h3><span class="en">Assist the Talent</span><span class="kn">ಪ್ರತಿಭೆಗೆ ಬೆಂಬಲ</span></h3>
-        <p><span class="en">Finding promising people and groups, and giving them structured opportunities to grow.</span><span class="kn">ಭರವಸೆಯ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳನ್ನು ಗುರುತಿಸಿ, ಬೆಳೆಯಲು ಅವಕಾಶ ಒದಗಿಸುವುದು.</span></p>
+        <div class="num">02</div>
+        <h3><span class="en">Talent Development</span><span class="kn">ಪ್ರತಿಭೆಯ ಬೆಳವಣಿಗೆ</span></h3>
+        <p><span class="en">Identifying promising students and practitioners, and giving them mentorship and structured opportunities.</span><span class="kn">ಭರವಸೆಯ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಕಾರ್ಯಕರ್ತರನ್ನು ಗುರುತಿಸಿ, ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಸೂಕ್ತ ಅವಕಾಶ ಒದಗಿಸುವುದು.</span></p>
       </div>
       <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
-        <h3><span class="en">Awareness &amp; Outreach</span><span class="kn">ಜಾಗೃತಿ ಮತ್ತು ಸಂಪರ್ಕ</span></h3>
-        <p><span class="en">Workshops, campaigns and programs on STEM and environmental challenges.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದ ಸವಾಲುಗಳ ಬಗ್ಗೆ ಕಾರ್ಯಾಗಾರ, ಅಭಿಯಾನ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು.</span></p>
+        <div class="num">03</div>
+        <h3><span class="en">Public Awareness</span><span class="kn">ಸಾರ್ವಜನಿಕ ಜಾಗೃತಿ</span></h3>
+        <p><span class="en">Campaigns, workshops and contests that turn environmental awareness into everyday action.</span><span class="kn">ಪರಿಸರದ ಅರಿವನ್ನು ದಿನನಿತ್ಯದ ಕೃತಿಯಾಗಿಸುವ ಅಭಿಯಾನ, ಕಾರ್ಯಾಗಾರ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳು.</span></p>
       </div>
       <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>
-        <h3><span class="en">Recognise Change Makers</span><span class="kn">ಬದಲಾವಣೆ ತರುವವರಿಗೆ ಗೌರವ</span></h3>
-        <p><span class="en">Honouring researchers, activists and practitioners creating real impact.</span><span class="kn">ನಿಜವಾದ ಬದಲಾವಣೆ ತರುತ್ತಿರುವ ಸಂಶೋಧಕರು, ಕಾರ್ಯಕರ್ತರು ಮತ್ತು ಸಾಧಕರನ್ನು ಗುರುತಿಸುವುದು.</span></p>
+        <div class="num">04</div>
+        <h3><span class="en">Recognition</span><span class="kn">ಗೌರವ ಮತ್ತು ಗುರುತಿಸುವಿಕೆ</span></h3>
+        <p><span class="en">The Sushan Trust Awards honour people whose work in science and the environment makes a lasting difference.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರದಲ್ಲಿ ಶಾಶ್ವತ ಬದಲಾವಣೆ ತಂದವರನ್ನು ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು ಗೌರವಿಸುತ್ತವೆ.</span></p>
       </div>
     </div>
   </div>
@@ -252,15 +261,15 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <!-- ===== OUR JOURNEY — newest year on top. To add a year, copy one <article class="year"> block ===== -->
 <section id="journey" class="journey">
   <div class="wrap">
-    <p class="label"><span class="en">Our journey</span><span class="kn">ನಮ್ಮ ಪಯಣ</span></p>
-    <h2 class="h2"><span class="en">One year at a time.</span><span class="kn">ವರ್ಷದಿಂದ ವರ್ಷಕ್ಕೆ.</span></h2>
+    <p class="label"><span class="en">Milestones</span><span class="kn">ಸಾಧನೆಗಳು</span></p>
+    <h2 class="h2"><span class="en">Our journey so far.</span><span class="kn">ಇಲ್ಲಿಯವರೆಗಿನ ನಮ್ಮ ಪಯಣ.</span></h2>
 
     <!-- ----- 2027 (current year: class "now" makes the year orange) ----- -->
     <article class="year now">
-      <div class="when"><b>2027</b><span class="en">In progress now</span><span class="kn">ಈಗ ನಡೆಯುತ್ತಿರುವುದು</span></div>
+      <div class="when"><b>2027</b><span class="en">Current programmes</span><span class="kn">ಪ್ರಸ್ತುತ ಕಾರ್ಯಕ್ರಮಗಳು</span></div>
       <div class="body grid">
         <div class="card ongoing">
-          <span class="pill"><span class="en">ONGOING</span><span class="kn">ಚಾಲ್ತಿಯಲ್ಲಿದೆ</span></span>
+          <span class="pill"><span class="en">IN PROGRESS</span><span class="kn">ಪ್ರಗತಿಯಲ್ಲಿದೆ</span></span>
           <h3><span class="en">Plastic-Free Udupi District</span><span class="kn">ಪ್ಲಾಸ್ಟಿಕ್ ಮುಕ್ತ ಉಡುಪಿ ಜಿಲ್ಲೆ</span></h3>
           <p><span class="en">Our interns studied plastic use in the district and the ideas in the students' essays. In 2027 this grows into two programmes: <strong>Hasiru Hejje</strong>, awareness campaigns run by students in their own schools, and <strong>Kasadinda Rasa</strong>, which connects gram panchayats with proven waste-management models like Vandse.</span><span class="kn">ನಮ್ಮ ಇಂಟರ್ನ್‌ಗಳು ಜಿಲ್ಲೆಯ ಪ್ಲಾಸ್ಟಿಕ್ ಬಳಕೆ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳ ಪ್ರಬಂಧಗಳಲ್ಲಿನ ಆಲೋಚನೆಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದರು. 2027ರಲ್ಲಿ ಇದು ಎರಡು ಕಾರ್ಯಕ್ರಮಗಳಾಗಿ ಬೆಳೆಯುತ್ತದೆ: ವಿದ್ಯಾರ್ಥಿಗಳೇ ತಮ್ಮ ಶಾಲೆಗಳಲ್ಲಿ ನಡೆಸುವ ಜಾಗೃತಿ ಅಭಿಯಾನ <strong>ಹಸಿರು ಹೆಜ್ಜೆ</strong>, ಮತ್ತು ವಂಡ್ಸೆಯಂತಹ ಯಶಸ್ವಿ ಕಸ ನಿರ್ವಹಣಾ ಮಾದರಿಗಳನ್ನು ಗ್ರಾಮ ಪಂಚಾಯತ್‌ಗಳೊಂದಿಗೆ ಜೋಡಿಸುವ <strong>ಕಸದಿಂದ ರಸ</strong>.</span></p>
         </div>
@@ -269,7 +278,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 
     <!-- ----- 2026 ----- -->
     <article class="year">
-      <div class="when"><b>2026</b><span class="en">Reaching students</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳತ್ತ</span></div>
+      <div class="when"><b>2026</b><span class="en">Student outreach</span><span class="kn">ವಿದ್ಯಾರ್ಥಿ ಸಂಪರ್ಕ</span></div>
       <div class="body grid">
         <div class="item">
           <!-- Posters: English set shows in EN, Kannada set in ಕನ್ನಡ -->
@@ -285,7 +294,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
             <a href="kannada3.jpg"><img src="kannada3.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 3"></a>
             <a href="kannada4.jpg"><img src="kannada4.jpg" alt="ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ ಪೋಸ್ಟರ್ 4"></a>
           </div>
-          <h4><span class="en">District Essay Contest</span><span class="kn">ಜಿಲ್ಲಾ ಮಟ್ಟದ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></h4>
+          <h4><span class="en">Udupi District Essay Contest</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲಾ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></h4>
           <p><span class="en">Theme: environment and responsible habits. Open to schools and PU colleges across Udupi district, in English and Kannada. 105 students sent in essays. Winners, participants and evaluators were all recognised with certificates, schools doing notable environmental work received letters of appreciation, and the students' ideas now feed our plastic awareness work.</span><span class="kn">ವಿಷಯ: ಪರಿಸರ ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತ ಅಭ್ಯಾಸಗಳು. ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳಿಗೆ, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ. 105 ವಿದ್ಯಾರ್ಥಿಗಳು ಪ್ರಬಂಧ ಕಳುಹಿಸಿದರು. ವಿಜೇತರು, ಭಾಗವಹಿಸಿದವರು ಮತ್ತು ಮೌಲ್ಯಮಾಪಕರಿಗೆ ಪ್ರಮಾಣಪತ್ರ ನೀಡಲಾಯಿತು. ಪರಿಸರದ ಬಗ್ಗೆ ಉತ್ತಮ ಕೆಲಸ ಮಾಡುತ್ತಿರುವ ಶಾಲೆಗಳಿಗೆ ಮೆಚ್ಚುಗೆ ಪತ್ರ ನೀಡಲಾಯಿತು. ವಿದ್ಯಾರ್ಥಿಗಳ ಆಲೋಚನೆಗಳೇ ಈಗ ನಮ್ಮ ಪ್ಲಾಸ್ಟಿಕ್ ಜಾಗೃತಿ ಕೆಲಸಕ್ಕೆ ಆಧಾರ.</span></p>
         </div>
         <div class="item">
@@ -299,9 +308,9 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 
     <!-- ----- 2025 ----- -->
     <article class="year">
-      <div class="when"><b>2025</b><span class="en">Where it began</span><span class="kn">ಆರಂಭ</span></div>
+      <div class="when"><b>2025</b><span class="en">Foundation</span><span class="kn">ಸ್ಥಾಪನೆ</span></div>
       <div class="body">
-        <h3><span class="en">Inaugural event &amp; the first Sushan Trust Awards</span><span class="kn">ಉದ್ಘಾಟನಾ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಮೊದಲ ಪ್ರಶಸ್ತಿಗಳು</span></h3>
+        <h3><span class="en">Launch of the Trust and the first Sushan Trust Awards</span><span class="kn">ಟ್ರಸ್ಟ್ ಉದ್ಘಾಟನೆ ಮತ್ತು ಮೊದಲ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳು</span></h3>
         <p class="intro"><span class="en">Sushan Trust was launched on 25 January 2025 at Opera Park, Uva Meridian, Koteshwara, on the auspicious occasion of the 50th wedding anniversary of Anand Shetty and Susheela Shetty, Kodlady. Sanjay Gubbi and Dr Atul Kumar Shetty joined Anand and Susheela Shetty as guests of honour, alongside family, well-wishers and the local community. Good ideas and bright students are everywhere in our villages, but the chance to learn, question and act is not — the trust was started to close that gap. The evening opened with the lighting of the lamp and marked the first Sushan Trust Awards.</span><span class="kn">ಸುಶಾನ್ ಟ್ರಸ್ಟ್ 2025ರ ಜನವರಿ 25ರಂದು ಕೋಟೇಶ್ವರದ ಉವಾ ಮೆರಿಡಿಯನ್‌ನ ಒಪೇರಾ ಪಾರ್ಕ್‌ನಲ್ಲಿ ಉದ್ಘಾಟನೆಗೊಂಡಿತು. ಕೊಡ್ಲಾಡಿಯ ಆನಂದ ಶೆಟ್ಟಿ ಮತ್ತು ಸುಶೀಲಾ ಶೆಟ್ಟಿ ದಂಪತಿಯ 50ನೇ ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ ಈ ಕಾರ್ಯಕ್ರಮ ನಡೆಯಿತು. ಸಂಜಯ್ ಗುಬ್ಬಿ, ಡಾ. ಅತುಲ್ ಕುಮಾರ್ ಶೆಟ್ಟಿ, ಆನಂದ ಶೆಟ್ಟಿ ಮತ್ತು ಸುಶೀಲಾ ಶೆಟ್ಟಿ ಅವರ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ಕುಟುಂಬ, ಹಿತೈಷಿಗಳು ಮತ್ತು ಊರಿನವರು ಒಟ್ಟಾದರು. ನಮ್ಮ ಹಳ್ಳಿಗಳಲ್ಲಿ ಒಳ್ಳೆಯ ಆಲೋಚನೆಗಳಿಗೂ ಪ್ರತಿಭಾವಂತ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೂ ಕೊರತೆಯಿಲ್ಲ, ಆದರೆ ಕಲಿಯುವ, ಪ್ರಶ್ನಿಸುವ ಮತ್ತು ಕೆಲಸಕ್ಕೆ ಇಳಿಯುವ ಅವಕಾಶ ಎಲ್ಲರಿಗೂ ಸಿಗುತ್ತಿಲ್ಲ — ಆ ಅಂತರ ತುಂಬಲು ಟ್ರಸ್ಟ್ ಹುಟ್ಟಿತು. ದೀಪ ಬೆಳಗಿಸುವುದರೊಂದಿಗೆ ಆರಂಭವಾದ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ಮೊದಲ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ತಿಗಳನ್ನು ನೀಡಲಾಯಿತು.</span></p>
         <div class="grid">
           <div class="award">
@@ -340,8 +349,8 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <!-- ===== UPCOMING ===== -->
 <section id="upcoming" class="upcoming">
   <div class="wrap">
-    <p class="label"><span class="en">Upcoming</span><span class="kn">ಮುಂದಿನ ಯೋಜನೆಗಳು</span></p>
-    <h2 class="h2"><span class="en">What we're building toward.</span><span class="kn">ನಾವು ಸಾಗುತ್ತಿರುವ ದಿಕ್ಕು.</span></h2>
+    <p class="label"><span class="en">What's next</span><span class="kn">ಮುಂದಿನ ಹೆಜ್ಜೆ</span></p>
+    <h2 class="h2"><span class="en">Programmes in development.</span><span class="kn">ರೂಪುಗೊಳ್ಳುತ್ತಿರುವ ಕಾರ್ಯಕ್ರಮಗಳು.</span></h2>
     <div class="grid">
       <div class="card"><h3><span class="en">Scholarships</span><span class="kn">ವಿದ್ಯಾರ್ಥಿವೇತನ</span></h3><p><span class="en">Support for promising students in STEM and environmental studies.</span><span class="kn">ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನದ ಭರವಸೆಯ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ನೆರವು.</span></p></div>
       <div class="card"><h3><span class="en">Science academic support</span><span class="kn">ವಿಜ್ಞಾನ ಕಲಿಕೆಗೆ ನೆರವು</span></h3><p><span class="en">Workshops, lab exposure, mentorship and hands-on learning.</span><span class="kn">ಕಾರ್ಯಾಗಾರ, ಪ್ರಯೋಗಾಲಯದ ಅನುಭವ, ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಕೈಯಾರೆ ಕಲಿಕೆ.</span></p></div>
@@ -354,11 +363,13 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
 <section id="collaborate" class="collab">
   <div class="wrap split" style="align-items:flex-start">
     <div class="side">
-      <h2 class="h2"><span class="en">Work with us.</span><span class="kn">ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ.</span></h2>
+      <p class="label" style="color:var(--sand)"><span class="en">Get involved</span><span class="kn">ಕೈಜೋಡಿಸಿ</span></p>
+      <h2 class="h2"><span class="en">Partner with us.</span><span class="kn">ನಮ್ಮ ಪಾಲುದಾರರಾಗಿ.</span></h2>
       <p><span class="en">We welcome schools, colleges, researchers, science communicators and anyone who wants to support environmental and science education in Udupi.</span><span class="kn">ಉಡುಪಿಯಲ್ಲಿ ಪರಿಸರ ಮತ್ತು ವಿಜ್ಞಾನ ಶಿಕ್ಷಣಕ್ಕೆ ಬೆಂಬಲ ನೀಡಲು ಬಯಸುವ ಶಾಲೆ, ಕಾಲೇಜು, ಸಂಶೋಧಕರು, ವಿಜ್ಞಾನ ಸಂವಹನಕಾರರು — ಎಲ್ಲರಿಗೂ ಸ್ವಾಗತ.</span></p>
       <div style="margin-top:24px"></div>
       <div class="way"><b><span class="en">Schools &amp; colleges</span><span class="kn">ಶಾಲೆ ಮತ್ತು ಕಾಲೇಜುಗಳು</span></b><span><span class="en">Host a contest, workshop or awareness session.</span><span class="kn">ಸ್ಪರ್ಧೆ, ಕಾರ್ಯಾಗಾರ ಅಥವಾ ಜಾಗೃತಿ ಕಾರ್ಯಕ್ರಮ ಆಯೋಜಿಸಿ.</span></span></div>
       <div class="way"><b><span class="en">Experts &amp; researchers</span><span class="kn">ತಜ್ಞರು ಮತ್ತು ಸಂಶೋಧಕರು</span></b><span><span class="en">Mentor students or partner on a study.</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಿ ಅಥವಾ ಅಧ್ಯಯನದಲ್ಲಿ ಜೊತೆಯಾಗಿ.</span></span></div>
+      <div class="way"><b><span class="en">Supporters &amp; sponsors</span><span class="kn">ಬೆಂಬಲಿಗರು ಮತ್ತು ಪ್ರಾಯೋಜಕರು</span></b><span><span class="en">Fund a programme, an award or a scholarship.</span><span class="kn">ಒಂದು ಕಾರ್ಯಕ್ರಮ, ಪ್ರಶಸ್ತಿ ಅಥವಾ ವಿದ್ಯಾರ್ಥಿವೇತನಕ್ಕೆ ನೆರವಾಗಿ.</span></span></div>
     </div>
     <!-- Contact form — goes to the same Formspree inbox as the old site -->
     <form class="side form" action="https://formspree.io/f/mpqqwlek" method="POST">

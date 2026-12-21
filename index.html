@@ -99,15 +99,16 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 
 /* ===== NUMBERS ===== */
 .stats{background:var(--green);color:#fff}
-.stats .wrap{display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;padding-top:36px;padding-bottom:36px;align-items:start}
-.stats .pair{border-left:1px solid #2E5A4B;border-right:1px solid #2E5A4B;padding:0 28px}
-.stats .pair .t{display:block;font-family:var(--head);font-size:15px;font-weight:600;color:#fff;margin-bottom:6px}
-.stats .nums{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.stats .d{display:block}
-@media (max-width:820px){.stats .wrap{grid-template-columns:1fr 1fr}.stats .pair{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid #2E5A4B;padding:20px 0 0}}
-.stats .y{display:inline-block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em;color:#9FC2B3;border:1px solid #3D6A5B;border-radius:999px;padding:2px 9px;margin-bottom:10px}
-.stats b{font-family:var(--head);font-size:44px;color:var(--sand);display:block;line-height:1.1}
-.stats span{font-size:15px;color:#CFE0D6}
+.stats .wrap{display:grid;grid-template-columns:1fr 2.3fr 1.2fr;gap:18px;padding-top:16px;padding-bottom:16px;align-items:center}
+.stats .pair{border-left:1px solid #2E5A4B;border-right:1px solid #2E5A4B;padding:0 22px}
+.stats .pair .t{display:none}
+.stats .pair .y .t2{font-weight:600;letter-spacing:.06em}
+.stats .nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats .d{display:inline;white-space:nowrap}
+@media (max-width:820px){.stats .wrap{grid-template-columns:1fr 1fr;gap:12px 16px}.stats .pair{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid #2E5A4B;padding:12px 0 0}.stats b{font-size:24px;display:block;margin:0}.stats .d{display:block;white-space:normal}}
+.stats .y{display:table;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.14em;color:#9FC2B3;border:1px solid #3D6A5B;border-radius:999px;padding:1px 7px;margin-bottom:4px}
+.stats b{font-family:var(--head);font-size:28px;color:var(--sand);display:inline-block;line-height:1.1;margin-right:8px;vertical-align:baseline}
+.stats span{font-size:13px;color:#CFE0D6}
 
 /* ===== ABOUT ===== */
 .about{padding:96px 0 72px}
@@ -291,7 +292,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);f
   <div class="wrap">
     <div class="st"><i class="y">2025</i><b>2</b><span class="d"><span class="en">Sushan Trust Awards conferred</span><span class="kn">ನೀಡಿದ ಸುಶಾನ್ ಟ್ರಸ್ಟ್ ಪ್ರಶಸ್ତಿಗಳು</span></span></div>
     <div class="st pair">
-      <i class="y">2026</i><span class="t"><span class="en">Udupi District Essay Contest</span><span class="kn">ಉಡುಪಿ ಜಿಲ್ಲಾ ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></span>
+      <i class="y">2026 · <span class="t2"><span class="en">ESSAY CONTEST</span><span class="kn">ಪ್ರಬಂಧ ಸ್ಪರ್ಧೆ</span></span></i>
       <div class="nums">
         <div><b>350+</b><span class="d"><span class="en">Schools &amp; PU colleges reached</span><span class="kn">ತಲುಪಿದ ಶಾಲೆ ಮತ್ತು ಪಿಯು ಕಾಲೇಜುಗಳು</span></span></div>
         <div><b>105</b><span class="d"><span class="en">Essays submitted by students</span><span class="kn">ವಿದ್ಯಾರ್ಥಿಗಳು ಸಲ್ಲಿಸಿದ ಪ್ರಬಂಧಗಳು</span></span></div>

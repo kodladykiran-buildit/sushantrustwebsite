@@ -157,8 +157,15 @@ nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px}
 .more{display:inline-block;padding:10px 0;font-weight:600;font-size:15px}
 @media (max-width:640px){header{position:static}.gallery{grid-template-columns:repeat(2,1fr)}.year .when{flex-basis:100%}}
 
-.notice{display:block;background:var(--green);color:#fff;text-align:center;padding:10px 16px;font-size:14px;line-height:1.45;text-decoration:none}
-.notice b{color:var(--sand)}.notice:hover{color:#fff;background:#164a39}
+.notice{background:#E8A33D;color:#1C1410;border-bottom:3px solid #C9842A}
+.notice .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;text-align:center}
+.notice .new{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;animation:nb 1.6s ease-in-out infinite}
+@keyframes nb{0%,100%{box-shadow:0 0 0 0 rgba(15,61,46,.55)}50%{box-shadow:0 0 0 8px rgba(15,61,46,0)}}
+@media (prefers-reduced-motion:reduce){.notice .new{animation:none}}
+.notice .msg{font-size:16px;line-height:1.45}.notice .msg b{font-weight:700}
+.notice .go{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px;min-height:44px;box-sizing:border-box}
+.notice .go:hover{color:#fff;background:#164a39}
+.notice .det{color:#1C1410;font-weight:600;font-size:15px}
 .booklet .more{font-weight:600;margin-left:14px;display:inline-block;padding:10px 0}
 #photo-contest{scroll-margin-top:90px}
 .booklet{margin-top:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -274,7 +281,12 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);f
 <main id="top">
 
 <!-- ===== CONTEST NOTICE (remove after 15 Feb 2027) ===== -->
-<a class="notice" href="#photo-contest"><span class="en"><b>Photography Contest 2027 is open</b> · Classes 8–10, Udupi district · Last date 15 February 2027 →</span><span class="kn"><b>ಫೋಟೋಗ್ರಫಿ ಸ್ಪರ್ಧೆ 2027 ಆರಂಭವಾಗಿದೆ</b> · 8–10ನೇ ತರಗತಿ, ಉಡುಪಿ ಜಿಲ್ಲೆ · ಕೊನೆಯ ದಿನಾಂಕ 15 ಫೆಬ್ರವರಿ 2027 →</span></a>
+<div class="notice" role="region" aria-label="Contest announcement"><div class="in">
+  <span class="new"><span class="en">NEW</span><span class="kn">ಹೊಸತು</span></span>
+  <span class="msg"><span class="en"><b>Photography Contest 2027: entries now open!</b> For Classes 8–10 in Udupi district · Last date 15 February 2027</span><span class="kn"><b>ಫೋಟೋಗ್ರಫಿ ಸ್ಪರ್ಧೆ 2027: ಅರ್ಜಿ ಸಲ್ಲಿಕೆ ಆರಂಭ!</b> ಉಡುಪಿ ಜಿಲ್ಲೆಯ 8–10ನೇ ತರಗತಿ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ · ಕೊನೆಯ ದಿನಾಂಕ 15 ಫೆಬ್ರವರಿ 2027</span></span>
+  <a class="go" href="https://forms.gle/WM4R2zNH23xhhQya6" target="_blank" rel="noopener"><span class="en">Enter now</span><span class="kn">ಅರ್ಜಿ ಸಲ್ಲಿಸಿ</span></a>
+  <a class="det" href="#photo-contest"><span class="en">Details →</span><span class="kn">ವಿವರಗಳು →</span></a>
+</div></div>
 
 <!-- ===== HERO ===== -->
 <section class="hero">
